@@ -54,12 +54,18 @@ const { overline, title, description, align = "left", as: Heading = "h2", class:
     color: var(--text-secondary);
   }
 
-  @media (max-width: 767px) {
+  @media (max-width: 1023px) {
     .section-header__title {
-      font-size: 32px;
+      font-size: 36px;
     }
     .section-header__desc {
       font-size: 16px;
+    }
+  }
+
+  @media (max-width: 639px) {
+    .section-header__title {
+      font-size: 30px;
     }
   }
 </style>
