@@ -1,0 +1,75 @@
+---
+import Icon from "./Icon.astro";
+
+interface Props {
+  icon: string;
+  label: string;
+  value: string;
+  href?: string;
+  class?: string;
+}
+
+const { icon, label, value, href, class: className } = Astro.props;
+const Tag = href ? "a" : "div";
+---
+
+<Tag class:list={["info-row", className]} {...(href ? { href } : {})}>
+  <span class="info-row__bubble">
+    <Icon name={icon} size={22} class="info-row__icon" />
+  </span>
+  <span class="info-row__text">
+    <span class="info-row__label">{label}</span>
+    <span class="info-row__value">{value}</span>
+  </span>
+</Tag>
+
+<style>
+  .info-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    text-decoration: none;
+    color: inherit;
+  }
+
+  .info-row__bubble {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    border-radius: var(--radius-full);
+    background: var(--bg-subtle);
+    color: var(--cocoa-800);
+  }
+
+  .info-row__icon {
+    flex-shrink: 0;
+  }
+
+  .info-row__text {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .info-row__label {
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+  }
+
+  .info-row__value {
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--text-primary);
+  }
+
+  a.info-row:hover .info-row__value {
+    color: var(--text-accent);
+  }
+</style>

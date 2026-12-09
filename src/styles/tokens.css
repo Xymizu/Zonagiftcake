@@ -1,0 +1,81 @@
+/* Design tokens — synced from Figma "Zona Gift Cake" design system */
+
+:root {
+  /* Primitives — color */
+  --cocoa-900: #2e1e14;
+  --cocoa-800: #3f2a1d;
+  --cocoa-700: #5b3b28;
+  --cocoa-500: #7e5b46;
+  --cocoa-300: #c9b3a2;
+  --cream-50: #fffcf8;
+  --cream-100: #faf4ec;
+  --cream-200: #f3e8db;
+  --cream-300: #e8d8c6;
+  --blush-100: #fbedeb;
+  --blush-200: #f2d3d0;
+  --rose-500: #c2697a;
+  --rose-600: #a34e5c;
+  --berry-600: #b23a3f;
+  --green-600: #1e7d4e;
+  --green-700: #16633d;
+  --white: #ffffff;
+
+  /* Semantic — background */
+  --bg-page: var(--cream-50);
+  --bg-section: var(--cream-100);
+  --bg-subtle: var(--cream-200);
+  --bg-accent: var(--blush-100);
+  --bg-inverse: var(--cocoa-800);
+  --surface-card: var(--white);
+
+  /* Semantic — text */
+  --text-primary: var(--cocoa-900);
+  --text-secondary: var(--cocoa-500);
+  --text-inverse: var(--cream-50);
+  --text-accent: var(--rose-600);
+  --text-muted-inverse: var(--cocoa-300);
+
+  /* Semantic — border */
+  --border-default: var(--cream-300);
+  --border-strong: var(--cocoa-300);
+
+  /* Semantic — action */
+  --action-primary: var(--cocoa-700);
+  --action-primary-hover: var(--cocoa-900);
+  --action-secondary-hover: var(--cream-200);
+  --action-whatsapp: var(--green-600);
+  --action-whatsapp-hover: var(--green-700);
+
+  /* Semantic — accent */
+  --accent-rose: var(--rose-500);
+  --accent-blush: var(--blush-200);
+  --accent-berry: var(--berry-600);
+
+  /* Spacing */
+  --spacing-2xs: 4px;
+  --spacing-xs: 8px;
+  --spacing-sm: 12px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+  --spacing-xl: 32px;
+  --spacing-2xl: 48px;
+  --spacing-3xl: 64px;
+  --spacing-4xl: 96px;
+  --spacing-5xl: 128px;
+
+  /* Radius */
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-xl: 32px;
+  --radius-full: 999px;
+
+  /* Typography families */
+  --font-display: "Playfair Display", Georgia, "Times New Roman", serif;
+  --font-body: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-script: "Pinyon Script", cursive;
+
+  /* Elevation */
+  --shadow-card: 0 8px 24px rgba(46, 31, 20, 0.08);
+  --shadow-float: 0 10px 30px rgba(46, 31, 20, 0.22);
+}

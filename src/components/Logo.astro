@@ -1,0 +1,89 @@
+---
+interface Props {
+  variant?: "light" | "dark";
+  href?: string;
+  imageSrc?: string;
+  brand?: string;
+  tagline?: string;
+  class?: string;
+}
+
+const {
+  variant = "light",
+  href,
+  imageSrc,
+  brand = "Zona Gift Cake",
+  tagline = "Cake and Bakery",
+  class: className,
+} = Astro.props;
+
+const Tag = href ? "a" : "div";
+---
+
+<Tag class:list={["logo", `logo--${variant}`, className]} {...(href ? { href } : {})}>
+  {imageSrc ? (
+    <img class="logo__mark" src={imageSrc} alt={`${brand} logo`} width="44" height="44" />
+  ) : (
+    <span class="logo__mark logo__mark--ph" aria-hidden="true">Z</span>
+  )}
+  <span class="logo__wordmark">
+    <span class="logo__brand">{brand}</span>
+    <span class="logo__tagline">{tagline}</span>
+  </span>
+</Tag>
+
+<style>
+  .logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .logo__mark {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    object-fit: cover;
+    flex-shrink: 0;
+  }
+
+  .logo__mark--ph {
+    display: grid;
+    place-items: center;
+    background: linear-gradient(135deg, var(--accent-blush), var(--accent-rose));
+    color: var(--white);
+    font-family: var(--font-display);
+    font-size: 22px;
+    font-weight: 600;
+  }
+
+  .logo__wordmark {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    line-height: 1;
+  }
+
+  .logo__brand {
+    font-family: var(--font-display);
+    font-size: 20px;
+    font-weight: 500;
+    line-height: 1.1;
+    color: var(--text-primary);
+  }
+
+  .logo__tagline {
+    font-family: var(--font-body);
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+  }
+
+  .logo--dark .logo__brand {
+    color: var(--text-inverse);
+  }
+  .logo--dark .logo__tagline {
+    color: var(--text-muted-inverse);
+  }
+</style>

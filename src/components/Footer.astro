@@ -1,0 +1,211 @@
+---
+import Logo from "./Logo.astro";
+import Icon from "./Icon.astro";
+import Button from "./Button.astro";
+
+interface Props {
+  logoImage?: string;
+  whatsappHref?: string;
+  class?: string;
+}
+
+const { logoImage, whatsappHref = "#", class: className } = Astro.props;
+
+const address = [
+  "Jl. Panyadap, Majalaya — depan SMAN 1 Majalaya",
+  "Solokanjeruk, Kab. Bandung, Jawa Barat 40376",
+  "Senin–Sabtu · 11.00–18.00",
+  "Minggu libur",
+];
+
+const contacts = [
+  { label: "WhatsApp 0882-0014-56760", href: whatsappHref },
+  { label: "Instagram @zonagiftcake_bdg", href: "#" },
+  { label: "Katalog @katalogzonagiftcake", href: "#" },
+  { label: "TikTok @zonagiftcake_bdg", href: "#" },
+];
+
+const explore = [
+  { label: "Beranda", href: "#beranda" },
+  { label: "Tentang Kami", href: "#tentang" },
+  { label: "Menu", href: "#menu" },
+  { label: "Kontak & Lokasi", href: "#kontak" },
+];
+
+const socials = [
+  { icon: "instagram", href: "#", label: "Instagram" },
+  { icon: "tiktok", href: "#", label: "TikTok" },
+  { icon: "whatsapp", href: whatsappHref, label: "WhatsApp" },
+];
+---
+
+<footer class:list={["footer", className]}>
+  <div class="footer__columns">
+    <div class="footer__brand">
+      <Logo variant="dark" imageSrc={logoImage} />
+      <p class="footer__about">
+        Mini store kue di Majalaya, depan SMAN 1 Majalaya. Custom cake, italian wedding cake,
+        dessert, roti, dan hampers untuk momen spesialmu.
+      </p>
+      <div class="footer__socials">
+        {socials.map((social) => (
+          <a class="footer__social" href={social.href} aria-label={social.label}>
+            <Icon name={social.icon} size={20} />
+          </a>
+        ))}
+      </div>
+    </div>
+
+    <div class="footer__col">
+      <span class="footer__heading">Jelajahi</span>
+      <ul class="footer__list">
+        {explore.map((link) => (
+          <li><a href={link.href}>{link.label}</a></li>
+        ))}
+      </ul>
+    </div>
+
+    <div class="footer__col">
+      <span class="footer__heading">Kunjungi Kami</span>
+      <ul class="footer__list">
+        {address.map((line) => (
+          <li>{line}</li>
+        ))}
+      </ul>
+    </div>
+
+    <div class="footer__col">
+      <span class="footer__heading">Pesan & Konsultasi</span>
+      <ul class="footer__list">
+        {contacts.map((contact) => (
+          <li><a href={contact.href}>{contact.label}</a></li>
+        ))}
+      </ul>
+      <Button variant="whatsapp" size="M" href={whatsappHref} icon iconName="whatsapp">
+        Chat via WhatsApp
+      </Button>
+    </div>
+  </div>
+
+  <div class="footer__bottom">
+    <span>© 2026 Zona Gift Cake · Majalaya, Kabupaten Bandung</span>
+    <span>Pemesanan hanya via WhatsApp — tidak melayani DM</span>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    display: flex;
+    flex-direction: column;
+    gap: 56px;
+    padding: 72px clamp(24px, 5vw, 80px) 32px;
+    background: var(--bg-inverse);
+    color: var(--text-inverse);
+  }
+
+  .footer__columns {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr 1fr;
+    gap: 64px;
+  }
+
+  .footer__brand {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    max-width: 360px;
+  }
+
+  .footer__about {
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--text-muted-inverse);
+  }
+
+  .footer__socials {
+    display: flex;
+    gap: 12px;
+  }
+
+  .footer__social {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--text-muted-inverse);
+    border-radius: var(--radius-full);
+    color: var(--text-inverse);
+    transition:
+      background-color 0.18s ease,
+      color 0.18s ease;
+  }
+
+  .footer__social:hover {
+    background: var(--text-inverse);
+    color: var(--bg-inverse);
+  }
+
+  .footer__col {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    align-items: flex-start;
+  }
+
+  .footer__heading {
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text-muted-inverse);
+  }
+
+  .footer__list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .footer__list li,
+  .footer__list a {
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.5;
+    color: var(--text-inverse);
+  }
+
+  .footer__list a {
+    transition: color 0.18s ease;
+  }
+
+  .footer__list a:hover {
+    color: var(--text-muted-inverse);
+  }
+
+  .footer__bottom {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding-top: 24px;
+    border-top: 1px solid var(--cocoa-500);
+    font-family: var(--font-body);
+    font-size: 14px;
+    color: var(--text-muted-inverse);
+  }
+
+  @media (max-width: 1023px) {
+    .footer__columns {
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+    }
+  }
+
+  @media (max-width: 639px) {
+    .footer__columns {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
