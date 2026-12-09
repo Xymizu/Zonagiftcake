@@ -21,6 +21,8 @@ const storyStoreSrc = resolvePhoto(photos.beranda.storyStore);
 
 const WA = "https://wa.me/62882001456760";
 const MAPS = "https://www.google.com/maps/search/?api=1&query=-7.0297363,107.7686517";
+const MAPS_EMBED =
+  "https://maps.google.com/maps?q=-7.0297363,107.7686517+(Zona%20Gift%20Cake)&z=17&output=embed";
 const IG = "https://instagram.com/zonagiftcake_bdg";
 
 const products = [
@@ -332,12 +334,19 @@ const location = [
         </div>
 
         <div class="map">
-          <span class="map__pin"><Icon name="map-pin" size={28} /></span>
-          <span class="map__title">Embed Google Maps di sini</span>
-          <span class="map__meta">Plus code XQC9+4F · -7.0297363, 107.7686517</span>
-          <Button variant="secondary" size="M" href={MAPS} icon iconName="navigation">
-            Buka di Google Maps
-          </Button>
+          <iframe
+            class="map__frame"
+            src={MAPS_EMBED}
+            title="Lokasi Zona Gift Cake di Google Maps"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            allowfullscreen
+          ></iframe>
+          <div class="map__cta">
+            <Button variant="secondary" size="M" href={MAPS} icon iconName="navigation">
+              Buka di Google Maps
+            </Button>
+          </div>
         </div>
       </div>
     </section>
@@ -735,33 +744,26 @@ const location = [
   }
 
   .map {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 12px;
-    min-height: 520px;
-    padding: 24px;
-    text-align: center;
+    position: relative;
+    height: 520px;
     background: var(--bg-subtle);
     border: 1.5px solid var(--border-strong);
     border-radius: var(--radius-xl);
+    overflow: hidden;
   }
 
-  .map__pin {
-    display: grid;
-    place-items: center;
-    width: 64px;
-    height: 64px;
-    border-radius: var(--radius-full);
-    background: var(--bg-accent);
-    color: var(--cocoa-800);
+  .map__frame {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    display: block;
   }
 
-  .map__title {
-    font-family: var(--font-display);
-    font-size: 22px;
-    color: var(--text-primary);
+  .map__cta {
+    position: absolute;
+    right: 16px;
+    bottom: 16px;
+    z-index: 2;
   }
 
   .map__meta {

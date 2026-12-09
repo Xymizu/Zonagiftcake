@@ -15,6 +15,8 @@ const landmarkImgSrc = resolvePhoto(photos.kontak.landmark);
 
 const WA = "https://wa.me/62882001456760";
 const MAPS = "https://www.google.com/maps/search/?api=1&query=-7.0297363,107.7686517";
+const MAPS_EMBED =
+  "https://maps.google.com/maps?q=-7.0297363,107.7686517+(Zona%20Gift%20Cake)&z=17&output=embed";
 const IG = "https://instagram.com/zonagiftcake_bdg";
 const TIKTOK = "https://tiktok.com/@zonagiftcake_bdg";
 
@@ -119,11 +121,14 @@ const orderRules = [
 
         <div class="map-column">
           <div class="map-placeholder">
-            <span class="map-placeholder__pin">
-              <Icon name="map-pin" size={28} />
-            </span>
-            <span class="map-placeholder__title">Embed Google Maps di sini</span>
-            <span class="map-placeholder__meta">Plus code XQC9+4F · -7.0297363, 107.7686517</span>
+            <iframe
+              class="map-placeholder__frame"
+              src={MAPS_EMBED}
+              title="Lokasi Zona Gift Cake di Google Maps"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              allowfullscreen
+            ></iframe>
           </div>
 
           <div class="landmark-card">
@@ -324,41 +329,18 @@ const orderRules = [
   }
 
   .map-placeholder {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 12px;
-    min-height: 400px;
-    padding: 24px;
-    text-align: center;
+    height: 400px;
     background: var(--bg-subtle);
     border: 1px solid var(--border-strong);
     border-radius: var(--radius-xl);
+    overflow: hidden;
   }
 
-  .map-placeholder__pin {
-    display: grid;
-    place-items: center;
-    width: 64px;
-    height: 64px;
-    border-radius: var(--radius-full);
-    background: var(--bg-accent);
-    color: var(--text-accent);
-  }
-
-  .map-placeholder__title {
-    font-family: var(--font-display);
-    font-size: 22px;
-    line-height: 1.3;
-    color: var(--text-primary);
-  }
-
-  .map-placeholder__meta {
-    font-family: var(--font-body);
-    font-size: 14px;
-    line-height: 1.5;
-    color: var(--text-secondary);
+  .map-placeholder__frame {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    display: block;
   }
 
   .landmark-card {
