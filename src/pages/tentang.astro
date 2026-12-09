@@ -1,0 +1,622 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Navbar from "../components/Navbar.astro";
+import Button from "../components/Button.astro";
+import SectionHeader from "../components/SectionHeader.astro";
+import Footer from "../components/Footer.astro";
+import FloatingWhatsApp from "../components/FloatingWhatsApp.astro";
+
+const WA = "https://wa.me/62882001456760";
+
+const navItems = [
+  { label: "Beranda", href: "/" },
+  { label: "Tentang Kami", href: "/tentang" },
+  { label: "Menu", href: "/#menu" },
+  { label: "Kontak", href: "/#kontak" },
+];
+
+const timeline = [
+  {
+    year: "[Tahun]",
+    title: "Awal mula",
+    desc: "[Placeholder] Tahun berdiri dan cerita pendiri belum tersedia — diisi oleh pemilik, jangan dikarang.",
+    highlight: true,
+  },
+  {
+    year: "2025",
+    title: "Melayani momen Lebaran",
+    desc: "Highlight Instagram “Eid2025” menunjukkan kami sudah melayani pelanggan sejak 2025.",
+  },
+  {
+    year: "Juni 2026",
+    title: "Buka kembali",
+    desc: "Mini store dibuka kembali dengan menu dan suasana baru.",
+  },
+  {
+    year: "Nov 2026",
+    title: "100 set hampers Hari Guru",
+    desc: "Hampers “Flower Garden” edisi Hari Guru habis dipesan — full slot.",
+  },
+];
+
+const categories = [
+  { label: "Custom Cake", ph: "a" },
+  { label: "Italian & Wedding", ph: "b" },
+  { label: "Brownies & Dessert", ph: "c" },
+  { label: "Roti", ph: "d" },
+  { label: "Cupcake", ph: "a" },
+  { label: "Hampers", ph: "b" },
+];
+
+const storePhotos = [
+  { name: "store-facade", ph: "c" },
+  { name: "store-display", ph: "a" },
+  { name: "storefront-exterior", ph: "b" },
+  { name: "bread-tray", ph: "d" },
+];
+---
+
+<BaseLayout
+  title="Tentang Kami — Zona Gift Cake"
+  description="Cerita kecil dari Majalaya: Zona Gift Cake adalah mini store kue di Jl. Panyadap, depan SMAN 1 Majalaya. Custom cake, italian wedding cake, dessert, roti, dan hampers."
+>
+  <Navbar
+    items={navItems}
+    activeHref="/tentang"
+    logoHref="/"
+    whatsappHref={WA}
+  />
+
+  <main>
+    <section class="about-hero" id="tentang">
+      <div class="container about-hero__inner">
+        <div class="about-hero__text">
+          <span class="overline">Tentang kami</span>
+          <h1 class="about-hero__title">Cerita kecil dari Majalaya</h1>
+          <p class="about-hero__desc">
+            Zona Gift Cake adalah mini store kue di Jl. Panyadap, Majalaya — tepat di depan SMAN 1
+            Majalaya. Kami membuat custom cake, italian wedding cake, dessert, roti, dan hampers
+            untuk menemani momen spesial pelanggan.
+          </p>
+          <span class="about-hero__script">Made with love for your special day</span>
+        </div>
+
+        <div class="about-hero__photos">
+          <span class="ph ph--a about-hero__photo" aria-hidden="true"></span>
+          <span class="ph ph--c about-hero__photo" aria-hidden="true"></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--cream100">
+      <div class="container">
+        <SectionHeader
+          overline="Perjalanan kami"
+          title="Langkah demi langkah"
+          description="Hanya fakta yang tercatat di media sosial kami. Bagian bertanda placeholder diisi oleh pemilik."
+        />
+
+        <div class="timeline">
+          {timeline.map((item) => (
+            <article class:list={["milestone", item.highlight && "milestone--highlight"]}>
+              <span class="milestone__year">{item.year}</span>
+              <h3 class="milestone__title">{item.title}</h3>
+              <p class="milestone__desc">{item.desc}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <SectionHeader overline="Yang kami buat" title="Dari kue custom sampai hampers" />
+
+        <div class="category-grid">
+          {categories.map((item) => (
+            <div class:list={["category-tile", `ph--${item.ph}`]}>
+              <span class="category-tile__label">{item.label}</span>
+            </div>
+          ))}
+        </div>
+
+        <div class="section-cta">
+          <Button variant="secondary" size="L" href="/#menu" icon>Lihat Menu &amp; Harga</Button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--cream100">
+      <div class="container">
+        <SectionHeader
+          overline="Mini store kami"
+          title="Mampir dan pilih langsung di etalase"
+          description="Jl. Panyadap, Majalaya — depan SMAN 1 Majalaya."
+        />
+
+        <div class="store-grid">
+          {storePhotos.map((item) => (
+            <span class:list={["ph", `ph--${item.ph}`, "store-photo"]} aria-label={item.name}></span>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="section owner-section">
+      <div class="container">
+        <div class="owner-card">
+          <h2 class="owner-card__title">Cerita &amp; visi pemilik</h2>
+          <p class="owner-card__text">
+            [Placeholder] Nama pemilik/pendiri, tahun berdiri, alasan memulai Zona Gift Cake, dan
+            nilai yang dipegang. Mohon diisi oleh pemilik — data ini tidak tersedia di sumber
+            publik.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section cta-band">
+      <div class="container">
+        <div class="cta-card">
+          <span class="cta-card__script">Made with love</span>
+          <h2 class="cta-card__title">Punya momen spesial yang ingin dirayakan?</h2>
+          <p class="cta-card__desc">
+            Konsultasikan tema dan ukuran kue — admin kami siap membantu lewat WhatsApp.
+          </p>
+          <Button variant="whatsapp" size="L" href={WA} icon iconName="whatsapp">
+            Chat Admin di WhatsApp
+          </Button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer whatsappHref={WA} />
+  <FloatingWhatsApp href={WA} />
+</BaseLayout>
+
+<style>
+  /* Section shell */
+  .section {
+    padding-block: 112px;
+  }
+
+  .section--cream50 {
+    background: var(--bg-page);
+  }
+
+  .section--cream100 {
+    background: var(--bg-section);
+  }
+
+  .container {
+    width: 100%;
+    max-width: 1440px;
+    margin-inline: auto;
+    padding-inline: 80px;
+  }
+
+  .section-cta {
+    display: flex;
+    justify-content: center;
+    margin-top: 48px;
+  }
+
+  .overline {
+    display: block;
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text-accent);
+  }
+
+  .ph {
+    display: block;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(140deg, var(--cream-200), var(--accent-blush));
+  }
+  .ph--a {
+    background: linear-gradient(140deg, #f6d9d5, #e8c4b8);
+  }
+  .ph--b {
+    background: linear-gradient(140deg, #f2d3d0, #d9b7ae);
+  }
+  .ph--c {
+    background: linear-gradient(140deg, #f3e8db, #e7cdb8);
+  }
+  .ph--d {
+    background: linear-gradient(140deg, #e8d8c6, #d8b8a6);
+  }
+
+  /* Hero */
+  .about-hero {
+    padding-block: 64px 96px;
+    background: var(--bg-page);
+  }
+
+  .about-hero__inner {
+    display: flex;
+    align-items: center;
+    gap: 64px;
+  }
+
+  .about-hero__text {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    flex: 1 1 560px;
+  }
+
+  .about-hero__title {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: 72px;
+    line-height: 1.05;
+    letter-spacing: -1px;
+    color: var(--text-primary);
+  }
+
+  .about-hero__desc {
+    font-family: var(--font-body);
+    font-size: 18px;
+    line-height: 1.6;
+    color: var(--text-secondary);
+  }
+
+  .about-hero__script {
+    font-family: var(--font-script);
+    font-size: 44px;
+    line-height: 1.1;
+    color: var(--accent-rose);
+  }
+
+  .about-hero__photos {
+    display: flex;
+    gap: 24px;
+    flex: 0 0 656px;
+    height: 520px;
+  }
+
+  .about-hero__photo {
+    flex: 1 1 0;
+    height: 100%;
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+  }
+
+  /* Timeline */
+  .timeline {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+    margin-top: 48px;
+  }
+
+  .milestone {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 28px;
+    background: var(--surface-card);
+    border: 1.5px solid transparent;
+    border-radius: var(--radius-lg);
+  }
+
+  .milestone--highlight {
+    border-color: var(--accent-rose);
+  }
+
+  .milestone__year {
+    font-family: var(--font-display);
+    font-size: 28px;
+    line-height: 1.2;
+    color: var(--text-accent);
+  }
+
+  .milestone__title {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: 22px;
+    line-height: 1.25;
+    color: var(--text-primary);
+  }
+
+  .milestone__desc {
+    font-family: var(--font-body);
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--text-secondary);
+  }
+
+  /* Categories */
+  .category-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-top: 48px;
+  }
+
+  .category-tile {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    aspect-ratio: 410 / 320;
+    padding: 16px;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+  }
+
+  .category-tile__label {
+    display: inline-flex;
+    padding: 8px 16px;
+    border-radius: var(--radius-full);
+    background: var(--bg-page);
+    font-family: var(--font-body);
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--text-primary);
+  }
+
+  /* Mini store */
+  .store-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+    margin-top: 48px;
+  }
+
+  .store-photo {
+    aspect-ratio: 302 / 408;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+  }
+
+  /* Owner story */
+  .owner-section {
+    padding-block: 112px 0;
+  }
+
+  .owner-card {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 48px 56px;
+    background: var(--bg-accent);
+    border: 1.5px solid var(--accent-rose);
+    border-radius: var(--radius-xl);
+  }
+
+  .owner-card__title {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: 28px;
+    line-height: 1.2;
+    color: var(--text-primary);
+  }
+
+  .owner-card__text {
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--text-secondary);
+  }
+
+  /* CTA band */
+  .cta-band {
+    padding-block: 40px 96px;
+    background: var(--bg-page);
+  }
+
+  .cta-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    padding: 72px 64px;
+    text-align: center;
+    background: var(--bg-inverse);
+    border-radius: var(--radius-xl);
+  }
+
+  .cta-card__script {
+    font-family: var(--font-script);
+    font-size: 44px;
+    line-height: 1.1;
+    color: var(--accent-blush);
+  }
+
+  .cta-card__title {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: 44px;
+    line-height: 1.15;
+    letter-spacing: -0.5px;
+    color: var(--text-inverse);
+  }
+
+  .cta-card__desc {
+    font-family: var(--font-body);
+    font-size: 18px;
+    line-height: 1.6;
+    color: var(--text-muted-inverse);
+  }
+
+  /* Responsive — Tablet 768 */
+  @media (max-width: 1023px) {
+    .container {
+      padding-inline: 40px;
+    }
+
+    .section {
+      padding-block: 88px;
+    }
+
+    .about-hero {
+      padding-block: 40px 56px;
+    }
+
+    .about-hero__inner {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 32px;
+    }
+
+    .about-hero__text {
+      flex: none;
+      width: 100%;
+    }
+
+    .about-hero__title {
+      font-size: 56px;
+    }
+
+    .about-hero__photos {
+      flex: none;
+      width: 100%;
+      height: 440px;
+    }
+
+    .timeline {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .category-grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .store-grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .owner-section {
+      padding-block: 88px 0;
+    }
+
+    .cta-band {
+      padding-block: 40px 96px;
+    }
+
+    .cta-card {
+      padding: 72px 64px;
+    }
+
+    .cta-card__title {
+      font-size: 36px;
+    }
+  }
+
+  /* Responsive — Mobile 390 */
+  @media (max-width: 639px) {
+    .container {
+      padding-inline: 20px;
+    }
+
+    .section {
+      padding-block: 64px;
+    }
+
+    .about-hero {
+      padding-block: 40px 56px;
+    }
+
+    .about-hero__inner {
+      gap: 32px;
+    }
+
+    .about-hero__title {
+      font-size: 42px;
+    }
+
+    .about-hero__desc {
+      font-size: 16px;
+    }
+
+    .about-hero__script {
+      font-size: 30px;
+    }
+
+    .about-hero__photos {
+      height: 260px;
+      gap: 12px;
+    }
+
+    .timeline {
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-top: 32px;
+    }
+
+    .milestone {
+      padding: 24px;
+    }
+
+    .category-grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-top: 32px;
+    }
+
+    .category-tile {
+      aspect-ratio: 169 / 200;
+      border-radius: var(--radius-lg);
+    }
+
+    .store-grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-top: 32px;
+    }
+
+    .store-photo {
+      aspect-ratio: 169 / 228;
+    }
+
+    .section-cta {
+      margin-top: 32px;
+    }
+
+    .section-cta :global(.btn) {
+      width: 100%;
+    }
+
+    .owner-section {
+      padding-block: 64px 0;
+    }
+
+    .owner-card {
+      padding: 32px 24px;
+      gap: 12px;
+    }
+
+    .cta-band {
+      padding-block: 24px 64px;
+    }
+
+    .cta-card {
+      padding: 48px 24px;
+      border-radius: var(--radius-lg);
+    }
+
+    .cta-card__script {
+      font-size: 30px;
+    }
+
+    .cta-card__title {
+      font-size: 30px;
+    }
+
+    .cta-card__desc {
+      font-size: 16px;
+    }
+
+    .cta-card :global(.btn) {
+      width: 100%;
+    }
+  }
+</style>
