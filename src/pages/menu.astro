@@ -1,0 +1,635 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Navbar from "../components/Navbar.astro";
+import CategoryChip from "../components/CategoryChip.astro";
+import ProductCard from "../components/ProductCard.astro";
+import SectionHeader from "../components/SectionHeader.astro";
+import InfoRow from "../components/InfoRow.astro";
+import Button from "../components/Button.astro";
+import Footer from "../components/Footer.astro";
+import FloatingWhatsApp from "../components/FloatingWhatsApp.astro";
+
+const WA = "https://wa.me/62882001456760";
+
+const waProductLink = (title: string) =>
+  `${WA}?text=${encodeURIComponent(`Halo Zona Gift Cake, saya ingin tanya tentang ${title}.`)}`;
+
+const navItems = [
+  { label: "Beranda", href: "/" },
+  { label: "Tentang Kami", href: "/tentang" },
+  { label: "Menu", href: "/menu" },
+  { label: "Kontak", href: "/#kontak" },
+];
+
+const categories = [
+  "Semua",
+  "Custom Cake",
+  "Italian & Wedding",
+  "Brownies & Dessert",
+  "Roti",
+  "Cupcake",
+  "Hampers",
+];
+
+const products = [
+  {
+    category: "Custom Cake",
+    title: "Custom Cake",
+    description:
+      "Full decor cream, bebas request tema, warna, dan tulisan. Ukuran 14–20 cm, 1 atau 2 layer.",
+    price: "Mulai Rp75.000",
+    badge: "Booking min. H-4",
+  },
+  {
+    category: "Custom Cake",
+    title: "Cake 2 Tier",
+    description: "Kue bertingkat: bawah 14–20 cm, atas 10–14 cm.",
+    price: "Rp130.000–270.000",
+  },
+  {
+    category: "Custom Cake",
+    title: "Bento Cake",
+    description: "Kue mini 10 cm dalam box, pas untuk kejutan kecil.",
+    price: "Rp45.000",
+  },
+  {
+    category: "Custom Cake",
+    title: "Mini Cake",
+    description: "Kue mini 10 cm dengan dekor cream.",
+    price: "Rp50.000",
+  },
+  {
+    category: "Custom Cake",
+    title: "Cake Long",
+    description: "Kue panjang 45 × 25 cm untuk acara ramai-ramai.",
+    price: "Rp240.000",
+  },
+  {
+    category: "Italian & Wedding",
+    title: "Italian Cake",
+    description:
+      "Tersedia 3 model: classic dan custom. Sponge lembut, cream, dan stroberi segar.",
+    price: "Tanya admin",
+  },
+  {
+    category: "Cupcake",
+    title: "Paket Happy",
+    description: "Cake 10 cm + 2 cupcake dalam satu box.",
+    price: "Rp75.000",
+  },
+  {
+    category: "Cupcake",
+    title: "Cupcake",
+    description: "Isi 6 pcs dengan dekor cream dalam box.",
+    price: "Rp60.000",
+  },
+  {
+    category: "Cupcake",
+    title: "Cupcake in Tray",
+    description: "Isi 6 pcs dalam tray, bisa ditambah tulisan ucapan.",
+    price: "Rp65.000",
+  },
+  {
+    category: "Cupcake",
+    title: "Cupcake Karakter",
+    description: "Cupcake berhias karakter hewan lucu. Harga per pcs.",
+    price: "Rp13.000",
+  },
+  {
+    category: "Brownies & Dessert",
+    title: "Brownies Cake",
+    description: "Ukuran 16 cm Rp85.000 · 20 cm Rp115.000.",
+    price: "Rp85.000–115.000",
+  },
+  {
+    category: "Brownies & Dessert",
+    title: "Fudgy Brownies",
+    description: "Brownies fudgy padat dan nyoklat dalam box.",
+    price: "Rp110.000",
+  },
+  {
+    category: "Brownies & Dessert",
+    title: "Cheesekut",
+    description:
+      "5 varian: Tiramisu Almond, Strawberry, Choco Oreo, Blueberry, Greentea Almond.",
+    price: "Rp17.000/pcs",
+    badge: "Ready tiap store buka",
+  },
+  {
+    category: "Roti",
+    title: "Roti Garlic & Blueberry",
+    description: "Garlic bread dan blueberry crumble, gurih dan manis.",
+    price: "Rp13.000",
+  },
+  {
+    category: "Hampers",
+    title: "Hampers Spesial",
+    description:
+      "Rutin launching tiap tahun: hampers Hari Raya, Hari Guru, dan Hari Ibu.",
+    price: "Info saat launching",
+    badge: "Edisi event",
+  },
+];
+
+const orderRules = [
+  {
+    icon: "calendar",
+    label: "Pre-order",
+    value: "H-1 lewat WhatsApp",
+  },
+  {
+    icon: "palette",
+    label: "Custom cake",
+    value: "Booking minimal H-4",
+  },
+  {
+    icon: "gift",
+    label: "Cake topper",
+    value: "Pesan minimal H-5",
+  },
+  {
+    icon: "truck",
+    label: "Pengiriman",
+    value: "Antar se-Bandung Raya",
+  },
+];
+---
+
+<BaseLayout
+  title="Menu & Harga — Zona Gift Cake"
+  description="Daftar menu & harga Zona Gift Cake Majalaya: custom cake, cake 2 tier, bento cake, italian cake, cupcake, brownies, cheesekut, roti, dan hampers spesial."
+>
+  <Navbar
+    items={navItems}
+    activeHref="/menu"
+    logoHref="/"
+    whatsappHref={WA}
+  />
+
+  <main>
+    <section class="menu-header" id="menu">
+      <div class="container menu-header__inner">
+        <span class="overline">Menu</span>
+        <h1 class="menu-header__title">Menu &amp; Harga</h1>
+        <p class="menu-header__desc">
+          Harga dapat berubah sewaktu-waktu — konfirmasi ke admin sebelum memesan. Harga cake untuk
+          full decor cream; topper, pita, stroberi, cokelat, dan aksesori lain dihitung terpisah.
+        </p>
+      </div>
+    </section>
+
+    <section class="catalog" aria-label="Katalog menu">
+      <div class="container catalog__inner">
+        <div class="filter-bar">
+          <div class="filter-bar__chips" role="group" aria-label="Filter kategori menu">
+            {categories.map((cat, idx) => (
+              <CategoryChip
+                label={cat}
+                active={idx === 0}
+                class="filter-chip"
+              />
+            ))}
+          </div>
+          <span class="filter-bar__count" id="menu-count" aria-live="polite">
+            {products.length} menu
+          </span>
+        </div>
+
+        <div class="product-grid" id="product-grid">
+          {products.map((item, idx) => (
+            <div
+              class:list={["product-grid__item", idx >= 6 && "is-mobile-extra"]}
+              data-category={item.category}
+            >
+              <ProductCard
+                category={item.category}
+                title={item.title}
+                description={item.description}
+                price={item.price}
+                badge={item.badge}
+                href={waProductLink(item.title)}
+              />
+            </div>
+          ))}
+        </div>
+
+        <div class="more-wrap" id="more-wrap">
+          <Button
+            variant="secondary"
+            size="L"
+            icon
+            iconName="arrow-right"
+            class="more-wrap__btn"
+          >
+            <span id="more-label">Tampilkan 9 menu lainnya</span>
+          </Button>
+        </div>
+      </div>
+    </section>
+
+    <section class="rules-section" id="ketentuan">
+      <div class="container">
+        <SectionHeader overline="Sebelum memesan" title="Ketentuan order" />
+
+        <div class="rules-grid">
+          {orderRules.map((rule) => (
+            <InfoRow icon={rule.icon} label={rule.label} value={rule.value} />
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-band">
+      <div class="container">
+        <div class="cta-card">
+          <span class="cta-card__script">Made with love</span>
+          <h2 class="cta-card__title">Tidak menemukan yang kamu cari?</h2>
+          <p class="cta-card__desc">
+            Ceritakan kue impianmu — kami terima pesanan custom sesuai tema dan budget.
+          </p>
+          <Button variant="whatsapp" size="L" href={WA} icon iconName="whatsapp">
+            Chat Admin di WhatsApp
+          </Button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer whatsappHref={WA} />
+  <FloatingWhatsApp href={WA} />
+</BaseLayout>
+
+<script>
+  const MOBILE_LIMIT = 6;
+  const chips = Array.from(document.querySelectorAll<HTMLButtonElement>(".filter-chip"));
+  const items = Array.from(document.querySelectorAll<HTMLElement>(".product-grid__item"));
+  const countEl = document.getElementById("menu-count");
+  const moreWrap = document.getElementById("more-wrap");
+  const moreBtn = moreWrap?.querySelector<HTMLButtonElement>("button");
+  const moreLabel = document.getElementById("more-label");
+
+  let activeCategory = "Semua";
+  let mobileExpanded = false;
+
+  const isMobile = () => window.matchMedia("(max-width: 639px)").matches;
+
+  function render() {
+    const matching = items.filter((item) => {
+      const cat = item.dataset.category ?? "";
+      return activeCategory === "Semua" || cat === activeCategory;
+    });
+
+    items.forEach((item) => {
+      item.hidden = true;
+      item.classList.remove("is-mobile-extra");
+    });
+
+    const mobile = isMobile();
+    const limit = mobile && !mobileExpanded ? MOBILE_LIMIT : matching.length;
+
+    matching.forEach((item, index) => {
+      item.hidden = false;
+      if (index >= limit) {
+        item.classList.add("is-mobile-extra");
+      }
+    });
+
+    if (countEl) {
+      countEl.textContent = `${matching.length} menu`;
+    }
+
+    const remaining = matching.length - limit;
+    if (moreWrap && moreLabel) {
+      if (mobile && remaining > 0) {
+        moreWrap.hidden = false;
+        moreLabel.textContent = `Tampilkan ${remaining} menu lainnya`;
+      } else {
+        moreWrap.hidden = true;
+      }
+    }
+  }
+
+  chips.forEach((chip) => {
+    chip.addEventListener("click", () => {
+      activeCategory = chip.textContent?.trim() || "Semua";
+      mobileExpanded = false;
+      chips.forEach((c) => {
+        const isActive = c === chip;
+        c.classList.toggle("is-active", isActive);
+        c.setAttribute("aria-pressed", String(isActive));
+      });
+      render();
+    });
+  });
+
+  moreBtn?.addEventListener("click", () => {
+    mobileExpanded = true;
+    render();
+  });
+
+  window.addEventListener("resize", render);
+  render();
+</script>
+
+<style>
+  .container {
+    width: 100%;
+    max-width: 1440px;
+    margin-inline: auto;
+    padding-inline: 80px;
+  }
+
+  .overline {
+    display: block;
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text-accent);
+  }
+
+  /* Header */
+  .menu-header {
+    padding-block: 72px 32px;
+    background: var(--bg-page);
+  }
+
+  .menu-header__inner {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .menu-header__title {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: 56px;
+    line-height: 1.1;
+    letter-spacing: -0.75px;
+    color: var(--text-primary);
+  }
+
+  .menu-header__desc {
+    max-width: 720px;
+    font-family: var(--font-body);
+    font-size: 18px;
+    line-height: 1.6;
+    color: var(--text-secondary);
+  }
+
+  /* Catalog */
+  .catalog {
+    padding-block: 0 112px;
+    background: var(--bg-page);
+  }
+
+  .catalog__inner {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+  }
+
+  .filter-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .filter-bar__chips {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .filter-bar__count {
+    flex-shrink: 0;
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-secondary);
+  }
+
+  .product-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+    align-items: stretch;
+  }
+
+  .product-grid__item {
+    display: flex;
+  }
+
+  .product-grid__item[hidden] {
+    display: none;
+  }
+
+  .product-grid__item :global(.product-card) {
+    max-width: none;
+    height: 100%;
+  }
+
+  .product-grid__item :global(.product-card__body) {
+    flex: 1 1 auto;
+  }
+
+  .product-grid__item :global(.product-card__footer) {
+    margin-top: auto;
+  }
+
+  .more-wrap {
+    display: none;
+  }
+
+  /* Ketentuan order */
+  .rules-section {
+    padding-block: 72px;
+    background: var(--bg-section);
+  }
+
+  .rules-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+    margin-top: 48px;
+  }
+
+  /* CTA band */
+  .cta-band {
+    padding-block: 40px 96px;
+    background: var(--bg-page);
+  }
+
+  .cta-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    padding: 72px 64px;
+    text-align: center;
+    background: var(--bg-inverse);
+    border-radius: var(--radius-xl);
+  }
+
+  .cta-card__script {
+    font-family: var(--font-script);
+    font-size: 44px;
+    line-height: 1.1;
+    color: var(--accent-blush);
+  }
+
+  .cta-card__title {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: 44px;
+    line-height: 1.15;
+    letter-spacing: -0.5px;
+    color: var(--text-inverse);
+  }
+
+  .cta-card__desc {
+    max-width: 640px;
+    font-family: var(--font-body);
+    font-size: 18px;
+    line-height: 1.6;
+    color: var(--text-muted-inverse);
+  }
+
+  /* Responsive — Tablet 768 */
+  @media (max-width: 1023px) {
+    .container {
+      padding-inline: 40px;
+    }
+
+    .menu-header {
+      padding-block: 40px 32px;
+    }
+
+    .menu-header__title {
+      font-size: 44px;
+      letter-spacing: -0.5px;
+    }
+
+    .menu-header__desc {
+      max-width: none;
+    }
+
+    .catalog {
+      padding-block: 0 88px;
+    }
+
+    .filter-bar__count {
+      display: none;
+    }
+
+    .product-grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .rules-grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .cta-card__title {
+      font-size: 36px;
+    }
+  }
+
+  /* Responsive — Mobile 390 */
+  @media (max-width: 639px) {
+    .container {
+      padding-inline: 20px;
+    }
+
+    .menu-header {
+      padding-block: 40px 32px;
+    }
+
+    .menu-header__title {
+      font-size: 36px;
+      letter-spacing: -0.4px;
+    }
+
+    .menu-header__desc {
+      font-size: 16px;
+    }
+
+    .catalog {
+      padding-block: 0 64px;
+    }
+
+    .filter-bar {
+      margin-inline: -20px;
+      padding-inline: 20px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+
+    .filter-bar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .filter-bar__chips {
+      flex-wrap: nowrap;
+      width: max-content;
+    }
+
+    .product-grid {
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    .product-grid__item.is-mobile-extra {
+      display: none;
+    }
+
+    .more-wrap:not([hidden]) {
+      display: flex;
+    }
+
+    .more-wrap :global(.btn) {
+      width: 100%;
+    }
+
+    .rules-section {
+      padding-block: 48px;
+    }
+
+    .rules-grid {
+      grid-template-columns: 1fr;
+      gap: 24px;
+      margin-top: 32px;
+    }
+
+    .cta-band {
+      padding-block: 24px 64px;
+    }
+
+    .cta-card {
+      padding: 48px 24px;
+      border-radius: var(--radius-lg);
+    }
+
+    .cta-card__script {
+      font-size: 30px;
+    }
+
+    .cta-card__title {
+      font-size: 30px;
+    }
+
+    .cta-card__desc {
+      font-size: 16px;
+    }
+
+    .cta-card :global(.btn) {
+      width: 100%;
+    }
+  }
+</style>
