@@ -14,6 +14,7 @@ import { resolvePhoto } from "../data/resolvePhoto";
 const landmarkImgSrc = resolvePhoto(photos.kontak.landmark);
 
 const WA = "https://wa.me/62882001456760";
+const WA_FORM = "/kontak#form-pesanan";
 const MAPS = "https://www.google.com/maps/search/?api=1&query=-7.0297363,107.7686517";
 const MAPS_EMBED =
   "https://maps.google.com/maps?q=-7.0297363,107.7686517+(Zona%20Gift%20Cake)&z=17&output=embed";
@@ -43,7 +44,7 @@ const contactInfo = [
     icon: "whatsapp",
     label: "WhatsApp",
     value: "0882-0014-56760",
-    href: WA,
+    href: "#form-pesanan",
   },
   {
     icon: "instagram",
@@ -81,7 +82,7 @@ const orderRules = [
     items={navItems}
     activeHref="/kontak"
     logoHref="/"
-    whatsappHref={WA}
+    whatsappHref={WA_FORM}
   />
 
   <main>
@@ -110,7 +111,7 @@ const orderRules = [
           </div>
 
           <div class="contact-info__actions">
-            <Button variant="whatsapp" size="L" href={WA} icon iconName="whatsapp">
+            <Button variant="whatsapp" size="L" href="#form-pesanan" icon iconName="whatsapp">
               Chat Admin di WhatsApp
             </Button>
             <Button variant="secondary" size="L" href={MAPS} icon iconName="navigation">
@@ -213,12 +214,19 @@ const orderRules = [
     </section>
   </main>
 
-  <Footer whatsappHref={WA} />
-  <FloatingWhatsApp href={WA} />
+  <Footer whatsappHref={WA_FORM} />
+  <FloatingWhatsApp href={WA_FORM} />
 </BaseLayout>
 
 <script>
   const form = document.getElementById("wa-order-form") as HTMLFormElement | null;
+  const produkParam = new URLSearchParams(window.location.search).get("produk");
+  if (produkParam && form) {
+    const produkInput = form.querySelector<HTMLInputElement>('input[name="produk"]');
+    if (produkInput && !produkInput.value) {
+      produkInput.value = produkParam;
+    }
+  }
 
   form?.addEventListener("submit", (event) => {
     event.preventDefault();
@@ -385,6 +393,7 @@ const orderRules = [
 
   /* Form pesanan */
   .order-section {
+    scroll-margin-top: 96px;
     padding-block: 112px;
     background: var(--bg-section);
   }

@@ -7,15 +7,15 @@ interface Props {
   class?: string;
 }
 
-const { href = "#", label = "Chat admin", class: className } = Astro.props;
+const { href = "/kontak#form-pesanan", label = "Chat admin", class: className } = Astro.props;
+const isExternal = href.startsWith("http");
 ---
 
 <a
   href={href}
   class:list={["fab", className]}
   aria-label={`WhatsApp — ${label}`}
-  target="_blank"
-  rel="noopener noreferrer"
+  {...(isExternal ? { target: "_blank", rel: "noopener noreferrer" } : {})}
 >
   <Icon name="whatsapp" size={28} class="fab__icon" />
   <span class="fab__label">{label}</span>

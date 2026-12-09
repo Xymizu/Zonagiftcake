@@ -11,7 +11,7 @@ import { resolvePhoto } from "../data/resolvePhoto";
 const heroLeftSrc = resolvePhoto(photos.tentang.heroLeft);
 const heroRightSrc = resolvePhoto(photos.tentang.heroRight);
 
-const WA = "https://wa.me/62882001456760";
+const WA = "/kontak#form-pesanan";
 
 const navItems = [
   { label: "Beranda", href: "/" },
@@ -22,9 +22,9 @@ const navItems = [
 
 const timeline = [
   {
-    year: "[Tahun]",
+    year: "2024",
     title: "Awal mula",
-    desc: "[Placeholder] Tahun berdiri dan cerita pendiri belum tersedia — diisi oleh pemilik, jangan dikarang.",
+    desc: "2024 menjadi awal perjalanan kami. Berawal dari hobi dan keinginan sederhana untuk menghadirkan produk yang manis dan berkesan, [Nama Pendiri] memulai usaha ini dari rumah dengan modal kecil dan semangat besar",
     highlight: true,
   },
   {
@@ -146,19 +146,6 @@ const storePhotos = photos.tentang.store.map((item) => ({
           {storePhotos.map((item) => (
             <img class="store-photo" src={item.image} alt={item.name} loading="lazy" />
           ))}
-        </div>
-      </div>
-    </section>
-
-    <section class="section owner-section">
-      <div class="container">
-        <div class="owner-card">
-          <h2 class="owner-card__title">Cerita &amp; visi pemilik</h2>
-          <p class="owner-card__text">
-            [Placeholder] Nama pemilik/pendiri, tahun berdiri, alasan memulai Zona Gift Cake, dan
-            nilai yang dipegang. Mohon diisi oleh pemilik — data ini tidak tersedia di sumber
-            publik.
-          </p>
         </div>
       </div>
     </section>

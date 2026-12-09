@@ -11,7 +11,7 @@ interface Props {
   class?: string;
 }
 
-const { logoImage = resolvePhoto(photos.logo), whatsappHref = "#", class: className } = Astro.props;
+const { logoImage = resolvePhoto(photos.logo), whatsappHref = "/kontak#form-pesanan", class: className } = Astro.props;
 
 const address = [
   "Jl. Panyadap, Majalaya — depan SMAN 1 Majalaya",
@@ -21,10 +21,10 @@ const address = [
 ];
 
 const contacts = [
-  { label: "WhatsApp 0882-0014-56760", href: whatsappHref },
-  { label: "Instagram @zonagiftcake_bdg", href: "#" },
-  { label: "Katalog @katalogzonagiftcake", href: "#" },
-  { label: "TikTok @zonagiftcake_bdg", href: "#" },
+  { label: "WhatsApp 0882-0014-56760", href: whatsappHref, external: false },
+  { label: "Instagram @zonagiftcake_bdg", href: "https://instagram.com/zonagiftcake_bdg", external: true },
+  { label: "Katalog @katalogzonagiftcake", href: "https://instagram.com/katalogzonagiftcake", external: true },
+  { label: "TikTok @zonagiftcake_bdg", href: "https://tiktok.com/@zonagiftcake_bdg", external: true },
 ];
 
 const explore = [
@@ -35,9 +35,9 @@ const explore = [
 ];
 
 const socials = [
-  { icon: "instagram", href: "#", label: "Instagram" },
-  { icon: "tiktok", href: "#", label: "TikTok" },
-  { icon: "whatsapp", href: whatsappHref, label: "WhatsApp" },
+  { icon: "instagram", href: "https://instagram.com/zonagiftcake_bdg", label: "Instagram", external: true },
+  { icon: "tiktok", href: "https://tiktok.com/@zonagiftcake_bdg", label: "TikTok", external: true },
+  { icon: "whatsapp", href: whatsappHref, label: "WhatsApp", external: false },
 ];
 ---
 
@@ -51,7 +51,12 @@ const socials = [
       </p>
       <div class="footer__socials">
         {socials.map((social) => (
-          <a class="footer__social" href={social.href} aria-label={social.label}>
+          <a
+            class="footer__social"
+            href={social.href}
+            aria-label={social.label}
+            {...(social.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+          >
             <Icon name={social.icon} size={20} />
           </a>
         ))}
@@ -80,7 +85,14 @@ const socials = [
       <span class="footer__heading">Pesan & Konsultasi</span>
       <ul class="footer__list">
         {contacts.map((contact) => (
-          <li><a href={contact.href}>{contact.label}</a></li>
+          <li>
+            <a
+              href={contact.href}
+              {...(contact.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+            >
+              {contact.label}
+            </a>
+          </li>
         ))}
       </ul>
       <Button variant="whatsapp" size="M" href={whatsappHref} icon iconName="whatsapp">
