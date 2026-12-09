@@ -1,0 +1,567 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Navbar from "../components/Navbar.astro";
+import InfoRow from "../components/InfoRow.astro";
+import SectionHeader from "../components/SectionHeader.astro";
+import Input from "../components/Input.astro";
+import Button from "../components/Button.astro";
+import Icon from "../components/Icon.astro";
+import Footer from "../components/Footer.astro";
+import FloatingWhatsApp from "../components/FloatingWhatsApp.astro";
+
+const WA = "https://wa.me/62882001456760";
+const MAPS = "https://www.google.com/maps/search/?api=1&query=-7.0297363,107.7686517";
+const IG = "https://instagram.com/zonagiftcake_bdg";
+const TIKTOK = "https://tiktok.com/@zonagiftcake_bdg";
+
+const navItems = [
+  { label: "Beranda", href: "/" },
+  { label: "Tentang Kami", href: "/tentang" },
+  { label: "Menu", href: "/menu" },
+  { label: "Kontak", href: "/kontak" },
+];
+
+const contactInfo = [
+  {
+    icon: "map-pin",
+    label: "Alamat",
+    value:
+      "Jl. Panyadap, Majalaya — depan SMAN 1 Majalaya, Panyadap, Solokanjeruk, Kab. Bandung, Jawa Barat 40376",
+  },
+  {
+    icon: "clock",
+    label: "Jam buka",
+    value: "Senin–Sabtu · 11.00–18.00 · Minggu libur",
+  },
+  {
+    icon: "whatsapp",
+    label: "WhatsApp",
+    value: "0882-0014-56760",
+    href: WA,
+  },
+  {
+    icon: "instagram",
+    label: "Instagram",
+    value: "@zonagiftcake_bdg · katalog @katalogzonagiftcake",
+    href: IG,
+  },
+  {
+    icon: "tiktok",
+    label: "TikTok",
+    value: "@zonagiftcake_bdg",
+    href: TIKTOK,
+  },
+  {
+    icon: "truck",
+    label: "Pengiriman",
+    value: "Antar se-Bandung Raya",
+  },
+];
+
+const orderRules = [
+  "Pre-order H-1",
+  "Custom cake booking minimal H-4",
+  "Cake topper minimal H-5",
+  "Antar se-Bandung Raya",
+  "Pemesanan hanya via WhatsApp",
+];
+---
+
+<BaseLayout
+  title="Kontak & Lokasi — Zona Gift Cake"
+  description="Mampir ke mini store Zona Gift Cake di Jl. Panyadap, depan SMAN 1 Majalaya, atau kirim detail pesanan langsung lewat WhatsApp 0882-0014-56760."
+>
+  <Navbar
+    items={navItems}
+    activeHref="/kontak"
+    logoHref="/"
+    whatsappHref={WA}
+  />
+
+  <main>
+    <section class="contact-header" id="kontak">
+      <div class="container contact-header__inner">
+        <span class="overline">Kontak &amp; lokasi</span>
+        <h1 class="contact-header__title">Mampir ke toko atau pesan lewat WhatsApp</h1>
+        <p class="contact-header__desc">
+          Pemesanan dilayani lewat WhatsApp — kami tidak melayani pemesanan via DM Instagram.
+        </p>
+      </div>
+    </section>
+
+    <section class="contact-info" aria-label="Informasi kontak dan lokasi">
+      <div class="container contact-info__grid">
+        <div class="contact-info__details">
+          <div class="contact-info__rows">
+            {contactInfo.map((row) => (
+              <InfoRow
+                icon={row.icon}
+                label={row.label}
+                value={row.value}
+                href={row.href}
+              />
+            ))}
+          </div>
+
+          <div class="contact-info__actions">
+            <Button variant="whatsapp" size="L" href={WA} icon iconName="whatsapp">
+              Chat Admin di WhatsApp
+            </Button>
+            <Button variant="secondary" size="L" href={MAPS} icon iconName="navigation">
+              Buka di Google Maps
+            </Button>
+          </div>
+        </div>
+
+        <div class="map-column">
+          <div class="map-placeholder">
+            <span class="map-placeholder__pin">
+              <Icon name="map-pin" size={28} />
+            </span>
+            <span class="map-placeholder__title">Embed Google Maps di sini</span>
+            <span class="map-placeholder__meta">Plus code XQC9+4F · -7.0297363, 107.7686517</span>
+          </div>
+
+          <div class="landmark-card">
+            <span class="landmark-card__thumb" aria-hidden="true"></span>
+            <div class="landmark-card__text">
+              <span class="landmark-card__label">Patokan</span>
+              <span class="landmark-card__value">Tepat di depan SMAN 1 Majalaya</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="order-section" id="form-pesanan">
+      <div class="container order-section__grid">
+        <div class="order-intro">
+          <SectionHeader
+            overline="Form pesanan cepat"
+            title="Kirim detail pesanan ke WhatsApp"
+            description="Tombol kirim membuka WhatsApp dengan pesan yang sudah terisi. Data tidak disimpan di website."
+          />
+
+          <ul class="order-rules" aria-label="Ketentuan order">
+            {orderRules.map((rule) => (
+              <li class="order-rules__item">
+                <span class="order-rules__check" aria-hidden="true">
+                  <Icon name="check" size={16} />
+                </span>
+                <span class="order-rules__text">{rule}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <form class="order-form" id="wa-order-form" data-wa={WA}>
+          <Input
+            label="Nama"
+            name="nama"
+            placeholder="Tulis nama kamu"
+            required
+          />
+          <Input
+            label="Produk"
+            name="produk"
+            placeholder="mis. Custom Cake 14 cm"
+            required
+          />
+          <Input
+            label="Tanggal ambil / antar"
+            name="tanggal"
+            placeholder="mis. Sabtu, 12 Desember"
+          />
+          <Input
+            label="Catatan"
+            name="catatan"
+            type="textarea"
+            rows={4}
+            placeholder="Tema, warna, tulisan di kue, alamat antar…"
+          />
+
+          <Button
+            variant="whatsapp"
+            size="L"
+            type="submit"
+            icon
+            iconName="whatsapp"
+            class="order-form__submit"
+          >
+            Kirim ke WhatsApp
+          </Button>
+
+          <p class="order-form__note">
+            Membuka wa.me/62882001456760 dengan pesan terformat.
+          </p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <Footer whatsappHref={WA} />
+  <FloatingWhatsApp href={WA} />
+</BaseLayout>
+
+<script>
+  const form = document.getElementById("wa-order-form") as HTMLFormElement | null;
+
+  form?.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const data = new FormData(form);
+    const nama = String(data.get("nama") ?? "").trim();
+    const produk = String(data.get("produk") ?? "").trim();
+    const tanggal = String(data.get("tanggal") ?? "").trim();
+    const catatan = String(data.get("catatan") ?? "").trim();
+
+    const lines = [
+      "Halo Zona Gift Cake, saya ingin memesan:",
+      "",
+      `• Nama: ${nama || "-"}`,
+      `• Produk: ${produk || "-"}`,
+      `• Tanggal ambil / antar: ${tanggal || "-"}`,
+      `• Catatan: ${catatan || "-"}`,
+    ];
+
+    const baseUrl = form.dataset.wa || "https://wa.me/62882001456760";
+    const url = `${baseUrl}?text=${encodeURIComponent(lines.join("\n"))}`;
+    window.open(url, "_blank", "noopener,noreferrer");
+  });
+</script>
+
+<style>
+  .container {
+    width: 100%;
+    max-width: 1440px;
+    margin-inline: auto;
+    padding-inline: 80px;
+  }
+
+  .overline {
+    display: block;
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text-accent);
+  }
+
+  /* Header */
+  .contact-header {
+    padding-block: 72px 48px;
+    background: var(--bg-page);
+  }
+
+  .contact-header__inner {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .contact-header__title {
+    max-width: 760px;
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: 56px;
+    line-height: 1.1;
+    letter-spacing: -0.75px;
+    color: var(--text-primary);
+  }
+
+  .contact-header__desc {
+    font-family: var(--font-body);
+    font-size: 18px;
+    line-height: 1.6;
+    color: var(--text-secondary);
+  }
+
+  /* Info & peta */
+  .contact-info {
+    padding-block: 0 112px;
+    background: var(--bg-page);
+  }
+
+  .contact-info__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 520px) minmax(0, 1fr);
+    gap: 64px;
+    align-items: start;
+  }
+
+  .contact-info__details {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .contact-info__rows {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .contact-info__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding-top: 4px;
+  }
+
+  .map-column {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .map-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    min-height: 400px;
+    padding: 24px;
+    text-align: center;
+    background: var(--bg-subtle);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-xl);
+  }
+
+  .map-placeholder__pin {
+    display: grid;
+    place-items: center;
+    width: 64px;
+    height: 64px;
+    border-radius: var(--radius-full);
+    background: var(--bg-accent);
+    color: var(--text-accent);
+  }
+
+  .map-placeholder__title {
+    font-family: var(--font-display);
+    font-size: 22px;
+    line-height: 1.3;
+    color: var(--text-primary);
+  }
+
+  .map-placeholder__meta {
+    font-family: var(--font-body);
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--text-secondary);
+  }
+
+  .landmark-card {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 12px 20px 12px 12px;
+    border-radius: var(--radius-lg);
+    background: var(--bg-section);
+  }
+
+  .landmark-card__thumb {
+    width: 96px;
+    height: 96px;
+    flex-shrink: 0;
+    border-radius: var(--radius-md);
+    background: linear-gradient(140deg, #f2d3d0, #d9b7ae);
+  }
+
+  .landmark-card__text {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .landmark-card__label {
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+  }
+
+  .landmark-card__value {
+    font-family: var(--font-display);
+    font-size: 22px;
+    line-height: 1.3;
+    color: var(--text-primary);
+  }
+
+  /* Form pesanan */
+  .order-section {
+    padding-block: 112px;
+    background: var(--bg-section);
+  }
+
+  .order-section__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 560px);
+    gap: 80px;
+    align-items: start;
+  }
+
+  .order-intro {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .order-rules {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .order-rules__item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .order-rules__check {
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    flex-shrink: 0;
+    border-radius: var(--radius-full);
+    background: var(--bg-accent);
+    color: var(--text-accent);
+  }
+
+  .order-rules__text {
+    font-family: var(--font-body);
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.4;
+    color: var(--text-primary);
+  }
+
+  .order-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 36px;
+    background: var(--surface-card);
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-card);
+  }
+
+  .order-form :global(.order-form__submit) {
+    width: 100%;
+  }
+
+  .order-form__note {
+    font-family: var(--font-body);
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--text-secondary);
+    text-align: center;
+  }
+
+  /* Responsive — Tablet 768 */
+  @media (max-width: 1023px) {
+    .container {
+      padding-inline: 40px;
+    }
+
+    .contact-header {
+      padding-block: 40px 32px;
+    }
+
+    .contact-header__title {
+      max-width: none;
+      font-size: 44px;
+      letter-spacing: -0.5px;
+    }
+
+    .contact-info {
+      padding-block: 0 88px;
+    }
+
+    .contact-info__grid {
+      grid-template-columns: 1fr;
+      gap: 48px;
+    }
+
+    .map-placeholder {
+      min-height: 360px;
+    }
+
+    .order-section {
+      padding-block: 88px;
+    }
+
+    .order-section__grid {
+      grid-template-columns: 1fr;
+      gap: 40px;
+    }
+  }
+
+  /* Responsive — Mobile 390 */
+  @media (max-width: 639px) {
+    .container {
+      padding-inline: 20px;
+    }
+
+    .contact-header {
+      padding-block: 40px 32px;
+    }
+
+    .contact-header__title {
+      font-size: 36px;
+      letter-spacing: -0.4px;
+    }
+
+    .contact-header__desc {
+      font-size: 16px;
+    }
+
+    .contact-info {
+      padding-block: 0 64px;
+    }
+
+    .contact-info__grid {
+      gap: 32px;
+    }
+
+    .contact-info__actions {
+      flex-direction: column;
+    }
+
+    .contact-info__actions :global(.btn) {
+      width: 100%;
+    }
+
+    .map-placeholder {
+      min-height: 280px;
+      border-radius: var(--radius-lg);
+    }
+
+    .landmark-card__thumb {
+      width: 72px;
+      height: 72px;
+    }
+
+    .landmark-card__value {
+      font-size: 18px;
+    }
+
+    .order-section {
+      padding-block: 64px;
+    }
+
+    .order-section__grid {
+      gap: 32px;
+    }
+
+    .order-form {
+      padding: 24px;
+    }
+  }
+</style>
