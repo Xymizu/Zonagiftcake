@@ -40,6 +40,7 @@ const { image, category, title, description, price, href = "#", badge, class: cl
 
 <style>
   .product-card {
+    position: relative;
     display: flex;
     flex-direction: column;
     width: 100%;
@@ -147,6 +148,12 @@ const { image, category, title, description, price, href = "#", badge, class: cl
     background: var(--bg-subtle);
     color: var(--text-primary);
     transition: background-color 0.18s ease;
+  }
+
+  .product-card__detail::after {
+    content: "";
+    position: absolute;
+    inset: 0;
   }
 
   .product-card:hover .product-card__detail {

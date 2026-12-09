@@ -1,0 +1,591 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Navbar from "../../components/Navbar.astro";
+import Icon from "../../components/Icon.astro";
+import GalleryThumb from "../../components/GalleryThumb.astro";
+import CategoryChip from "../../components/CategoryChip.astro";
+import InfoRow from "../../components/InfoRow.astro";
+import Button from "../../components/Button.astro";
+import SectionHeader from "../../components/SectionHeader.astro";
+import ProductCard from "../../components/ProductCard.astro";
+import Footer from "../../components/Footer.astro";
+import FloatingWhatsApp from "../../components/FloatingWhatsApp.astro";
+import { products, getProductBySlug, type ProductItem } from "../../data/products";
+
+export function getStaticPaths() {
+  return products.map((product) => ({
+    params: { slug: product.slug },
+    props: { product },
+  }));
+}
+
+interface Props {
+  product: ProductItem;
+}
+
+const { product } = Astro.props;
+
+const WA = "https://wa.me/62882001456760";
+
+const navItems = [
+  { label: "Beranda", href: "/" },
+  { label: "Tentang Kami", href: "/tentang" },
+  { label: "Menu", href: "/menu" },
+  { label: "Kontak", href: "/kontak" },
+];
+
+const relatedProducts = product.relatedSlugs
+  .map((slug) => getProductBySlug(slug))
+  .filter((item): item is ProductItem => Boolean(item));
+
+const defaultVariant = product.variants?.includes("16 cm")
+  ? "16 cm"
+  : product.variants?.[0];
+
+const defaultMessage = defaultVariant
+  ? `Halo Zona Gift Cake, saya mau pesan ${product.title} (${defaultVariant})`
+  : `Halo Zona Gift Cake, saya mau pesan ${product.title}`;
+const defaultWaHref = `${WA}?text=${encodeURIComponent(defaultMessage)}`;
+---
+
+<BaseLayout
+  title={`${product.title} — Zona Gift Cake`}
+  description={`${product.title} Zona Gift Cake Majalaya (${product.price}). ${product.description}`}
+>
+  <Navbar items={navItems} activeHref="/menu" logoHref="/" whatsappHref={WA} />
+
+  <main>
+    <section class="product-section">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a class="breadcrumb__link" href="/menu">Menu</a>
+          <span class="breadcrumb__sep" aria-hidden="true">
+            <Icon name="chevron-right" size={14} />
+          </span>
+          <span class="breadcrumb__current" aria-current="page">{product.title}</span>
+        </nav>
+
+        <div class="product-content">
+          <div class="gallery">
+            <img
+              id="main-product-photo"
+              class="gallery__main"
+              src={product.gallery[0]?.src ?? product.image}
+              alt={product.gallery[0]?.alt ?? product.title}
+            />
+            {product.gallery.length > 1 && (
+              <div class="gallery__thumbs" role="group" aria-label={`Galeri foto ${product.title}`}>
+                {product.gallery.map((img, i) => (
+                  <GalleryThumb
+                    src={img.src}
+                    alt={img.alt}
+                    active={i === 0}
+                    class="gallery-thumb-btn"
+                  />
+                ))}
+              </div>
+            )}
+          </div>
+
+          <div class="info">
+            <span class="overline">{product.category}</span>
+            <h1 class="info__title">{product.title}</h1>
+            <p class="info__price">{product.price}</p>
+            <p class="info__note">{product.priceNote}</p>
+            <p class="info__desc">{product.longDescription}</p>
+
+            {(product.variants?.length || product.variantNotes?.length) && (
+              <div class="variants">
+                {product.variantLabel && (
+                  <span class="variants__label">{product.variantLabel}</span>
+                )}
+                {product.variants && product.variants.length > 0 && (
+                  <div class="variants__chips" role="group" aria-label={product.variantLabel ?? "Pilihan varian"}>
+                    {product.variants.map((variant) => (
+                      <CategoryChip
+                        label={variant}
+                        active={variant === defaultVariant}
+                        class="size-chip-btn"
+                      />
+                    ))}
+                  </div>
+                )}
+                {product.variantNotes && product.variantNotes.length > 0 && (
+                  <div class="variants__box">
+                    {product.variantNotesTitle && (
+                      <p class="variants__box-title">{product.variantNotesTitle}</p>
+                    )}
+                    {product.variantNotes.map((line) => (
+                      <p>{line}</p>
+                    ))}
+                  </div>
+                )}
+              </div>
+            )}
+
+            <div class="terms">
+              {product.terms.map((item) => (
+                <InfoRow icon={item.icon} label={item.label} value={item.value} />
+              ))}
+            </div>
+
+            <div class="checklist">
+              <h2 class="checklist__title">Siapkan sebelum chat admin</h2>
+              <ul class="checklist__list">
+                {product.checklist.map((text) => (
+                  <li class="checklist__item">
+                    <span class="checklist__icon" aria-hidden="true">
+                      <Icon name="check" size={16} />
+                    </span>
+                    <span>{text}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div class="actions">
+              <Button
+                variant="whatsapp"
+                size="L"
+                href={defaultWaHref}
+                icon
+                iconName="whatsapp"
+                class="wa-order-btn"
+              >
+                Pesan via WhatsApp
+              </Button>
+              <Button variant="secondary" size="L" href="/menu" class="back-menu-btn">
+                Kembali ke Menu
+              </Button>
+            </div>
+
+            <p class="wa-preview" id="wa-preview">
+              Pesan otomatis: “Halo Zona Gift Cake, saya mau pesan {product.title} …”
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="related-section">
+      <div class="container">
+        <div class="related-head">
+          <SectionHeader overline="Menu lainnya" title="Mungkin kamu juga suka" />
+        </div>
+
+        <div class="related-grid">
+          {relatedProducts.map((item) => (
+            <ProductCard
+              image={item.image}
+              category={item.category}
+              title={item.title}
+              description={item.description}
+              price={item.price}
+              badge={item.badge}
+              href={`/menu/${item.slug}`}
+            />
+          ))}
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer whatsappHref={WA} />
+  <FloatingWhatsApp href={WA} />
+</BaseLayout>
+
+<script define:vars={{ WA, productTitle: product.title }}>
+  const mainPhoto = document.getElementById("main-product-photo");
+  const thumbBtns = document.querySelectorAll(".gallery-thumb-btn");
+  thumbBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const img = btn.querySelector("img");
+      if (!img || !(mainPhoto instanceof HTMLImageElement)) return;
+      mainPhoto.src = img.src;
+      mainPhoto.alt = img.alt;
+      thumbBtns.forEach((b) => {
+        b.classList.remove("is-active");
+        b.setAttribute("aria-pressed", "false");
+      });
+      btn.classList.add("is-active");
+      btn.setAttribute("aria-pressed", "true");
+    });
+  });
+
+  const sizeBtns = document.querySelectorAll(".size-chip-btn");
+  const waOrderBtn = document.querySelector(".wa-order-btn");
+  const waPreview = document.getElementById("wa-preview");
+
+  sizeBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const variant = btn.textContent?.trim() || "";
+      sizeBtns.forEach((b) => {
+        b.classList.remove("is-active");
+        b.setAttribute("aria-pressed", "false");
+      });
+      btn.classList.add("is-active");
+      btn.setAttribute("aria-pressed", "true");
+
+      const msg = variant
+        ? `Halo Zona Gift Cake, saya mau pesan ${productTitle} (${variant})`
+        : `Halo Zona Gift Cake, saya mau pesan ${productTitle}`;
+      if (waOrderBtn instanceof HTMLAnchorElement) {
+        waOrderBtn.href = `${WA}?text=${encodeURIComponent(msg)}`;
+      }
+      if (waPreview) {
+        waPreview.textContent = `Pesan otomatis: “${msg} …”`;
+      }
+    });
+  });
+</script>
+
+<style>
+  .container {
+    width: 100%;
+    max-width: 1440px;
+    margin-inline: auto;
+    padding-inline: 80px;
+  }
+
+  .overline {
+    display: block;
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text-accent);
+  }
+
+  /* Product detail section */
+  .product-section {
+    padding-block: 40px 112px;
+    background: var(--bg-page);
+  }
+
+  .breadcrumb {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--font-body);
+    font-size: 13px;
+    line-height: 1.3;
+    margin-bottom: 32px;
+  }
+
+  .breadcrumb__link {
+    color: var(--text-secondary);
+    text-decoration: none;
+  }
+
+  .breadcrumb__link:hover {
+    color: var(--text-primary);
+    text-decoration: underline;
+  }
+
+  .breadcrumb__sep {
+    display: inline-flex;
+    color: var(--text-primary);
+  }
+
+  .breadcrumb__current {
+    color: var(--text-primary);
+    font-weight: 500;
+  }
+
+  .product-content {
+    display: flex;
+    align-items: flex-start;
+    gap: 64px;
+  }
+
+  /* Gallery */
+  .gallery {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    flex: 0 0 620px;
+    width: 620px;
+  }
+
+  .gallery__main {
+    width: 100%;
+    height: 620px;
+    border-radius: var(--radius-xl);
+    object-fit: cover;
+    display: block;
+  }
+
+  .gallery__thumbs {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  /* Info */
+  .info {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  .info__title {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: 56px;
+    line-height: 1.1;
+    letter-spacing: -0.5px;
+    color: var(--text-primary);
+  }
+
+  .info__price {
+    font-family: var(--font-display);
+    font-size: 28px;
+    line-height: 1.25;
+    color: var(--text-primary);
+  }
+
+  .info__note {
+    font-family: var(--font-body);
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--text-secondary);
+  }
+
+  .info__desc {
+    font-family: var(--font-body);
+    font-size: 18px;
+    line-height: 1.6;
+    color: var(--text-secondary);
+  }
+
+  /* Variants */
+  .variants {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .variants__label {
+    font-family: var(--font-body);
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--text-primary);
+  }
+
+  .variants__chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .variants__box {
+    display: flex;
+    flex-direction: column;
+    padding: 10px 14px;
+    border-radius: var(--radius-sm);
+    background: var(--bg-accent);
+    font-family: var(--font-body);
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--text-primary);
+  }
+
+  .variants__box-title {
+    font-weight: 600;
+  }
+
+  /* Terms */
+  .terms {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  /* Checklist */
+  .checklist {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 20px;
+    border-radius: 20px;
+    background: var(--bg-section);
+  }
+
+  .checklist__title {
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: 15px;
+    line-height: 1.3;
+    color: var(--text-primary);
+  }
+
+  .checklist__list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .checklist__item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-body);
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--text-secondary);
+  }
+
+  .checklist__icon {
+    display: inline-flex;
+    color: var(--accent-rose);
+    flex-shrink: 0;
+  }
+
+  /* Actions */
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .wa-preview {
+    font-family: var(--font-body);
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--text-secondary);
+  }
+
+  /* Related section */
+  .related-section {
+    padding-block: 112px;
+    background: var(--bg-section);
+  }
+
+  .related-head {
+    max-width: 640px;
+  }
+
+  .related-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+    margin-top: 48px;
+  }
+
+  /* Responsive — Tablet 768 */
+  @media (max-width: 1023px) {
+    .container {
+      padding-inline: 40px;
+    }
+
+    .product-section {
+      padding-block: 24px 88px;
+    }
+
+    .breadcrumb {
+      margin-bottom: 24px;
+    }
+
+    .product-content {
+      flex-direction: column;
+      gap: 32px;
+    }
+
+    .gallery {
+      flex: none;
+      width: 100%;
+    }
+
+    .gallery__main {
+      height: 560px;
+    }
+
+    .info {
+      width: 100%;
+    }
+
+    .related-section {
+      padding-block: 88px;
+    }
+
+    .related-head {
+      max-width: none;
+    }
+
+    .related-grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .related-grid :global(.product-card) {
+      max-width: none;
+    }
+  }
+
+  /* Responsive — Mobile 390 */
+  @media (max-width: 639px) {
+    .container {
+      padding-inline: 20px;
+    }
+
+    .product-section {
+      padding-block: 24px 64px;
+    }
+
+    .gallery__main {
+      height: 360px;
+    }
+
+    .gallery__thumbs :global(.thumb) {
+      width: 78px;
+      height: 78px;
+    }
+
+    .info__title {
+      font-size: 36px;
+    }
+
+    .info__price {
+      font-size: 24px;
+    }
+
+    .info__desc {
+      font-size: 16px;
+    }
+
+    .actions {
+      flex-direction: column;
+      width: 100%;
+    }
+
+    .actions :global(.btn) {
+      width: 100%;
+    }
+
+    .related-section {
+      padding-block: 64px;
+    }
+
+    .related-grid {
+      display: flex;
+      gap: 16px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      margin-top: 32px;
+      padding-bottom: 4px;
+    }
+
+    .related-grid :global(.product-card) {
+      flex: 0 0 264px;
+      width: 264px;
+      max-width: none;
+      scroll-snap-align: start;
+    }
+  }
+</style>

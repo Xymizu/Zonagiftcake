@@ -8,11 +8,9 @@ import InfoRow from "../components/InfoRow.astro";
 import Button from "../components/Button.astro";
 import Footer from "../components/Footer.astro";
 import FloatingWhatsApp from "../components/FloatingWhatsApp.astro";
+import { products } from "../data/products";
 
 const WA = "https://wa.me/62882001456760";
-
-const waProductLink = (title: string) =>
-  `${WA}?text=${encodeURIComponent(`Halo Zona Gift Cake, saya ingin tanya tentang ${title}.`)}`;
 
 const navItems = [
   { label: "Beranda", href: "/" },
@@ -29,106 +27,6 @@ const categories = [
   "Roti",
   "Cupcake",
   "Hampers",
-];
-
-const products = [
-  {
-    category: "Custom Cake",
-    title: "Custom Cake",
-    description:
-      "Full decor cream, bebas request tema, warna, dan tulisan. Ukuran 14–20 cm, 1 atau 2 layer.",
-    price: "Mulai Rp75.000",
-    badge: "Booking min. H-4",
-  },
-  {
-    category: "Custom Cake",
-    title: "Cake 2 Tier",
-    description: "Kue bertingkat: bawah 14–20 cm, atas 10–14 cm.",
-    price: "Rp130.000–270.000",
-  },
-  {
-    category: "Custom Cake",
-    title: "Bento Cake",
-    description: "Kue mini 10 cm dalam box, pas untuk kejutan kecil.",
-    price: "Rp45.000",
-  },
-  {
-    category: "Custom Cake",
-    title: "Mini Cake",
-    description: "Kue mini 10 cm dengan dekor cream.",
-    price: "Rp50.000",
-  },
-  {
-    category: "Custom Cake",
-    title: "Cake Long",
-    description: "Kue panjang 45 × 25 cm untuk acara ramai-ramai.",
-    price: "Rp240.000",
-  },
-  {
-    category: "Italian & Wedding",
-    title: "Italian Cake",
-    description:
-      "Tersedia 3 model: classic dan custom. Sponge lembut, cream, dan stroberi segar.",
-    price: "Tanya admin",
-  },
-  {
-    category: "Cupcake",
-    title: "Paket Happy",
-    description: "Cake 10 cm + 2 cupcake dalam satu box.",
-    price: "Rp75.000",
-  },
-  {
-    category: "Cupcake",
-    title: "Cupcake",
-    description: "Isi 6 pcs dengan dekor cream dalam box.",
-    price: "Rp60.000",
-  },
-  {
-    category: "Cupcake",
-    title: "Cupcake in Tray",
-    description: "Isi 6 pcs dalam tray, bisa ditambah tulisan ucapan.",
-    price: "Rp65.000",
-  },
-  {
-    category: "Cupcake",
-    title: "Cupcake Karakter",
-    description: "Cupcake berhias karakter hewan lucu. Harga per pcs.",
-    price: "Rp13.000",
-  },
-  {
-    category: "Brownies & Dessert",
-    title: "Brownies Cake",
-    description: "Ukuran 16 cm Rp85.000 · 20 cm Rp115.000.",
-    price: "Rp85.000–115.000",
-  },
-  {
-    category: "Brownies & Dessert",
-    title: "Fudgy Brownies",
-    description: "Brownies fudgy padat dan nyoklat dalam box.",
-    price: "Rp110.000",
-  },
-  {
-    category: "Brownies & Dessert",
-    title: "Cheesekut",
-    description:
-      "5 varian: Tiramisu Almond, Strawberry, Choco Oreo, Blueberry, Greentea Almond.",
-    price: "Rp17.000/pcs",
-    badge: "Ready tiap store buka",
-  },
-  {
-    category: "Roti",
-    title: "Roti Garlic & Blueberry",
-    description: "Garlic bread dan blueberry crumble, gurih dan manis.",
-    price: "Rp13.000",
-  },
-  {
-    category: "Hampers",
-    title: "Hampers Spesial",
-    description:
-      "Rutin launching tiap tahun: hampers Hari Raya, Hari Guru, dan Hari Ibu.",
-    price: "Info saat launching",
-    badge: "Edisi event",
-  },
 ];
 
 const orderRules = [
@@ -202,12 +100,13 @@ const orderRules = [
               data-category={item.category}
             >
               <ProductCard
+                image={item.image}
                 category={item.category}
                 title={item.title}
                 description={item.description}
                 price={item.price}
                 badge={item.badge}
-                href={waProductLink(item.title)}
+                href={`/menu/${item.slug}`}
               />
             </div>
           ))}

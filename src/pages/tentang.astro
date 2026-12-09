@@ -5,6 +5,11 @@ import Button from "../components/Button.astro";
 import SectionHeader from "../components/SectionHeader.astro";
 import Footer from "../components/Footer.astro";
 import FloatingWhatsApp from "../components/FloatingWhatsApp.astro";
+import photos from "../data/photos.json";
+import { resolvePhoto } from "../data/resolvePhoto";
+
+const heroLeftSrc = resolvePhoto(photos.tentang.heroLeft);
+const heroRightSrc = resolvePhoto(photos.tentang.heroRight);
 
 const WA = "https://wa.me/62882001456760";
 
@@ -39,21 +44,15 @@ const timeline = [
   },
 ];
 
-const categories = [
-  { label: "Custom Cake", ph: "a" },
-  { label: "Italian & Wedding", ph: "b" },
-  { label: "Brownies & Dessert", ph: "c" },
-  { label: "Roti", ph: "d" },
-  { label: "Cupcake", ph: "a" },
-  { label: "Hampers", ph: "b" },
-];
+const categories = Object.entries(photos.tentang.categories).map(([label, file]) => ({
+  label,
+  image: resolvePhoto(file),
+}));
 
-const storePhotos = [
-  { name: "store-facade", ph: "c" },
-  { name: "store-display", ph: "a" },
-  { name: "storefront-exterior", ph: "b" },
-  { name: "bread-tray", ph: "d" },
-];
+const storePhotos = photos.tentang.store.map((item) => ({
+  name: item.name,
+  image: resolvePhoto(item.file),
+}));
 ---
 
 <BaseLayout
@@ -82,19 +81,22 @@ const storePhotos = [
         </div>
 
         <div class="about-hero__photos">
-          <span class="ph ph--a about-hero__photo" aria-hidden="true"></span>
-          <span class="ph ph--c about-hero__photo" aria-hidden="true"></span>
+          <img class="about-hero__photo" src={heroLeftSrc} alt="Suasana mini store Zona Gift Cake" />
+          <img class="about-hero__photo" src={heroRightSrc} alt="Koleksi kue di Zona Gift Cake" />
         </div>
       </div>
     </section>
 
     <section class="section section--cream100">
       <div class="container">
-        <SectionHeader
-          overline="Perjalanan kami"
-          title="Langkah demi langkah"
-          description="Hanya fakta yang tercatat di media sosial kami. Bagian bertanda placeholder diisi oleh pemilik."
-        />
+        <div class="section-head section-head--center">
+          <SectionHeader
+            overline="Perjalanan kami"
+            title="Langkah demi langkah"
+            description="Hanya fakta yang tercatat di media sosial kami. Bagian bertanda placeholder diisi oleh pemilik."
+            align="center"
+          />
+        </div>
 
         <div class="timeline">
           {timeline.map((item) => (
@@ -110,33 +112,39 @@ const storePhotos = [
 
     <section class="section">
       <div class="container">
-        <SectionHeader overline="Yang kami buat" title="Dari kue custom sampai hampers" />
+        <div class="section-head">
+          <SectionHeader overline="Yang kami buat" title="Dari kue custom sampai hampers" />
+        </div>
 
         <div class="category-grid">
           {categories.map((item) => (
-            <div class:list={["category-tile", `ph--${item.ph}`]}>
+            <div class="category-tile">
+              <img class="category-tile__img" src={item.image} alt={item.label} loading="lazy" />
               <span class="category-tile__label">{item.label}</span>
             </div>
           ))}
         </div>
 
         <div class="section-cta">
-          <Button variant="secondary" size="L" href="/menu" icon>Lihat Menu &amp; Harga</Button>
+          <Button variant="primary" size="L" href="/menu" icon>Lihat Menu &amp; Harga</Button>
         </div>
       </div>
     </section>
 
     <section class="section section--cream100">
       <div class="container">
-        <SectionHeader
-          overline="Mini store kami"
-          title="Mampir dan pilih langsung di etalase"
-          description="Jl. Panyadap, Majalaya — depan SMAN 1 Majalaya."
-        />
+        <div class="section-head section-head--center">
+          <SectionHeader
+            overline="Mini store kami"
+            title="Mampir dan pilih langsung di etalase"
+            description="Jl. Panyadap, Majalaya — depan SMAN 1 Majalaya."
+            align="center"
+          />
+        </div>
 
         <div class="store-grid">
           {storePhotos.map((item) => (
-            <span class:list={["ph", `ph--${item.ph}`, "store-photo"]} aria-label={item.name}></span>
+            <img class="store-photo" src={item.image} alt={item.name} loading="lazy" />
           ))}
         </div>
       </div>
@@ -196,9 +204,17 @@ const storePhotos = [
     padding-inline: 80px;
   }
 
+  .section-head {
+    max-width: 640px;
+  }
+
+  .section-head--center {
+    margin-inline: auto;
+  }
+
   .section-cta {
     display: flex;
-    justify-content: center;
+    justify-content: flex-start;
     margin-top: 48px;
   }
 
@@ -282,9 +298,12 @@ const storePhotos = [
 
   .about-hero__photo {
     flex: 1 1 0;
+    min-width: 0;
+    width: 100%;
     height: 100%;
     border-radius: var(--radius-xl);
-    overflow: hidden;
+    object-fit: cover;
+    display: block;
   }
 
   /* Timeline */
@@ -349,7 +368,18 @@ const storePhotos = [
     overflow: hidden;
   }
 
+  .category-tile__img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
   .category-tile__label {
+    position: relative;
+    z-index: 1;
     display: inline-flex;
     padding: 8px 16px;
     border-radius: var(--radius-full);
@@ -369,9 +399,12 @@ const storePhotos = [
   }
 
   .store-photo {
+    width: 100%;
+    height: auto;
     aspect-ratio: 302 / 408;
     border-radius: var(--radius-lg);
-    overflow: hidden;
+    object-fit: cover;
+    display: block;
   }
 
   /* Owner story */
@@ -454,6 +487,10 @@ const storePhotos = [
       padding-block: 88px;
     }
 
+    .section-head {
+      max-width: none;
+    }
+
     .about-hero {
       padding-block: 40px 56px;
     }
@@ -489,6 +526,10 @@ const storePhotos = [
       gap: 24px;
     }
 
+    .category-tile {
+      aspect-ratio: 332 / 280;
+    }
+
     .store-grid {
       grid-template-columns: repeat(2, 1fr);
       gap: 24px;
@@ -496,6 +537,14 @@ const storePhotos = [
 
     .owner-section {
       padding-block: 88px 0;
+    }
+
+    .owner-card__title {
+      font-size: 22px;
+    }
+
+    .section-cta {
+      justify-content: center;
     }
 
     .cta-band {
@@ -548,12 +597,16 @@ const storePhotos = [
 
     .timeline {
       grid-template-columns: 1fr;
-      gap: 12px;
+      gap: 24px;
       margin-top: 32px;
     }
 
     .milestone {
       padding: 24px;
+    }
+
+    .milestone__year {
+      font-size: 22px;
     }
 
     .category-grid {
@@ -579,10 +632,6 @@ const storePhotos = [
 
     .section-cta {
       margin-top: 32px;
-    }
-
-    .section-cta :global(.btn) {
-      width: 100%;
     }
 
     .owner-section {

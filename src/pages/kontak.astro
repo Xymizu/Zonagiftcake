@@ -8,6 +8,10 @@ import Button from "../components/Button.astro";
 import Icon from "../components/Icon.astro";
 import Footer from "../components/Footer.astro";
 import FloatingWhatsApp from "../components/FloatingWhatsApp.astro";
+import photos from "../data/photos.json";
+import { resolvePhoto } from "../data/resolvePhoto";
+
+const landmarkImgSrc = resolvePhoto(photos.kontak.landmark);
 
 const WA = "https://wa.me/62882001456760";
 const MAPS = "https://www.google.com/maps/search/?api=1&query=-7.0297363,107.7686517";
@@ -123,7 +127,12 @@ const orderRules = [
           </div>
 
           <div class="landmark-card">
-            <span class="landmark-card__thumb" aria-hidden="true"></span>
+            <img
+              class="landmark-card__thumb"
+              src={landmarkImgSrc}
+              alt="Tampak depan toko Zona Gift Cake di depan SMAN 1 Majalaya"
+              loading="lazy"
+            />
             <div class="landmark-card__text">
               <span class="landmark-card__label">Patokan</span>
               <span class="landmark-card__value">Tepat di depan SMAN 1 Majalaya</span>
@@ -366,7 +375,8 @@ const orderRules = [
     height: 96px;
     flex-shrink: 0;
     border-radius: var(--radius-md);
-    background: linear-gradient(140deg, #f2d3d0, #d9b7ae);
+    object-fit: cover;
+    display: block;
   }
 
   .landmark-card__text {

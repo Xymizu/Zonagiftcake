@@ -1,0 +1,276 @@
+{
+  "logo": "logo_profil_ig_zonagiftcake_bdg.webp",
+  "beranda": {
+    "heroMain": "tiktok_21_7689109835069000967.webp",
+    "heroSideTop": "katalog_01_DgR3RYLpMLp.webp",
+    "heroSideBottom": "tiktok_11_7706696364704533778.webp",
+    "whyMoment": "ig_post_08_DfmEEQPIUx1.webp",
+    "storyStore": "gmaps_foto_01.webp",
+    "favorit": {
+      "custom-cake": "18-cake-ultah-22-topper-foto.webp",
+      "italian-cake": "17-cake-panjang-strawberry.webp",
+      "cheesekut": "16-cheesekut-berjejer.webp",
+      "hampers-spesial": "15-cheesekut-di-tangan.webp"
+    },
+    "gallery": [
+      {
+        "name": "Cake ulang tahun custom",
+        "file": "katalog_05_DgR3GJnp8SE.webp"
+      },
+      {
+        "name": "Cake karakter & tema",
+        "file": "katalog_03_DgR3KL-Jm31.webp"
+      },
+      {
+        "name": "Cake vintage duo",
+        "file": "katalog_04_DgR3HiAJtf0.webp"
+      },
+      {
+        "name": "Kue dekorasi pastel",
+        "file": "katalog_02_DgR3PVYp6l8.webp"
+      },
+      {
+        "name": "Cake stroberi segar",
+        "file": "katalog_09_DgR26CFp5hb.webp"
+      },
+      {
+        "name": "Cake princess",
+        "file": "katalog_07_DgR2_eoJ9a0.webp"
+      }
+    ]
+  },
+  "tentang": {
+    "heroLeft": "gmaps_foto_04.webp",
+    "heroRight": "gmaps_foto_03.webp",
+    "categories": {
+      "Custom Cake": "katalog_01_DgR3RYLpMLp.webp",
+      "Italian & Wedding": "tiktok_21_7689109835069000967.webp",
+      "Brownies & Dessert": "tiktok_07_7708636737471302919.webp",
+      "Roti": "tiktok_17_7704913776805563655.webp",
+      "Cupcake": "tiktok_11_7706696364704533778.webp",
+      "Hampers": "tiktok_08_7707540120634756359.webp"
+    },
+    "store": [
+      {
+        "name": "Etalase dan tampak depan Zona Gift Cake",
+        "file": "gmaps_foto_01.webp"
+      },
+      {
+        "name": "Display kue di mini store Zona Gift Cake",
+        "file": "gmaps_foto_08.webp"
+      },
+      {
+        "name": "Tampak luar toko Zona Gift Cake di Jl. Panyadap",
+        "file": "tiktok_12_7706504825902550324.webp"
+      },
+      {
+        "name": "Rak roti dan kue Zona Gift Cake",
+        "file": "gmaps_foto_02.webp"
+      }
+    ]
+  },
+  "kontak": {
+    "landmark": "tiktok_12_7706504825902550324.webp"
+  },
+  "menu": {
+    "custom-cake": {
+      "image": "18-cake-ultah-22-topper-foto.webp",
+      "gallery": [
+        {
+          "file": "18-cake-ultah-22-topper-foto.webp",
+          "alt": "Custom Cake dengan topper foto Zona Gift Cake"
+        },
+        {
+          "file": "katalog_05_DgR3GJnp8SE.webp",
+          "alt": "Custom Cake dekorasi hati"
+        },
+        {
+          "file": "katalog_09_DgR26CFp5hb.webp",
+          "alt": "Custom Cake dekorasi stroberi segar"
+        },
+        {
+          "file": "katalog_04_DgR3HiAJtf0.webp",
+          "alt": "Custom Cake vintage duo"
+        }
+      ]
+    },
+    "cake-2-tier": {
+      "image": "06-cake-astronaut-rayyan-1-tahun.webp",
+      "gallery": [
+        {
+          "file": "06-cake-astronaut-rayyan-1-tahun.webp",
+          "alt": "Cake 2 Tier Zona Gift Cake"
+        },
+        {
+          "file": "katalog_01_DgR3RYLpMLp.webp",
+          "alt": "Inspirasi dekorasi Cake 2 Tier"
+        },
+        {
+          "file": "katalog_04_DgR3HiAJtf0.webp",
+          "alt": "Dekorasi cream Cake 2 Tier"
+        }
+      ]
+    },
+    "bento-cake": {
+      "image": "04-bento-cake-cheers-to-19.webp",
+      "gallery": [
+        {
+          "file": "04-bento-cake-cheers-to-19.webp",
+          "alt": "Bento Cake 10 cm Zona Gift Cake"
+        },
+        {
+          "file": "05-tujuh-mini-cake-zonagift.webp",
+          "alt": "Contoh dekorasi kue mini 10 cm"
+        }
+      ]
+    },
+    "mini-cake": {
+      "image": "05-tujuh-mini-cake-zonagift.webp",
+      "gallery": [
+        {
+          "file": "05-tujuh-mini-cake-zonagift.webp",
+          "alt": "Mini Cake 10 cm Zona Gift Cake"
+        },
+        {
+          "file": "katalog_05_DgR3GJnp8SE.webp",
+          "alt": "Inspirasi dekorasi Mini Cake"
+        }
+      ]
+    },
+    "cake-long": {
+      "image": "09-set-cake-pink-strawberry.webp",
+      "gallery": [
+        {
+          "file": "09-set-cake-pink-strawberry.webp",
+          "alt": "Cake Long 45 x 25 cm Zona Gift Cake"
+        }
+      ]
+    },
+    "italian-cake": {
+      "image": "17-cake-panjang-strawberry.webp",
+      "gallery": [
+        {
+          "file": "17-cake-panjang-strawberry.webp",
+          "alt": "Italian Cake stroberi segar Zona Gift Cake"
+        },
+        {
+          "file": "tiktok_21_7689109835069000967.webp",
+          "alt": "Italian Wedding Cake Zona Gift Cake"
+        },
+        {
+          "file": "katalog_09_DgR26CFp5hb.webp",
+          "alt": "Detail dekorasi stroberi Italian Cake"
+        }
+      ]
+    },
+    "paket-happy": {
+      "image": "07-set-cake-cupcake-biru.webp",
+      "gallery": [
+        {
+          "file": "07-set-cake-cupcake-biru.webp",
+          "alt": "Paket Happy Zona Gift Cake"
+        },
+        {
+          "file": "tiktok_11_7706696364704533778.webp",
+          "alt": "Contoh cupcake pendamping"
+        }
+      ]
+    },
+    "cupcake": {
+      "image": "08-enam-cupcake-pink-box.webp",
+      "gallery": [
+        {
+          "file": "08-enam-cupcake-pink-box.webp",
+          "alt": "Cupcake isi 6 pcs Zona Gift Cake"
+        },
+        {
+          "file": "tiktok_11_7706696364704533778.webp",
+          "alt": "Dekorasi cupcake Zona Gift Cake"
+        }
+      ]
+    },
+    "cupcake-in-tray": {
+      "image": "01-cupcake-ultah-zahra.webp",
+      "gallery": [
+        {
+          "file": "01-cupcake-ultah-zahra.webp",
+          "alt": "Cupcake in Tray isi 6 pcs"
+        }
+      ]
+    },
+    "cupcake-karakter": {
+      "image": "11-lima-cupcake-karakter-hewan.webp",
+      "gallery": [
+        {
+          "file": "11-lima-cupcake-karakter-hewan.webp",
+          "alt": "Cupcake Karakter lucu Zona Gift Cake"
+        }
+      ]
+    },
+    "brownies-cake": {
+      "image": "brownies-cake-upload.webp",
+      "gallery": [
+        {
+          "file": "brownies-cake-upload.webp",
+          "alt": "Brownies Cake Zona Gift Cake"
+        },
+        {
+          "file": "tiktok_07_7708636737471302919.webp",
+          "alt": "Detail tekstur Brownies Zona Gift Cake"
+        }
+      ]
+    },
+    "fudgy-brownies": {
+      "image": "fudgy-brownies-upload.webp",
+      "gallery": [
+        {
+          "file": "fudgy-brownies-upload.webp",
+          "alt": "Fudgy Brownies Zona Gift Cake"
+        },
+        {
+          "file": "tiktok_07_7708636737471302919.webp",
+          "alt": "Potongan Fudgy Brownies"
+        }
+      ]
+    },
+    "cheesekut": {
+      "image": "15-cheesekut-di-tangan.webp",
+      "gallery": [
+        {
+          "file": "15-cheesekut-di-tangan.webp",
+          "alt": "Cheesekut cup Zona Gift Cake"
+        },
+        {
+          "file": "16-cheesekut-berjejer.webp",
+          "alt": "Varian Cheesekut berjejer di etalase"
+        }
+      ]
+    },
+    "roti-garlic-blueberry": {
+      "image": "03-roti-garlic-cheese-dan-blueberry.webp",
+      "gallery": [
+        {
+          "file": "03-roti-garlic-cheese-dan-blueberry.webp",
+          "alt": "Roti Garlic & Blueberry Zona Gift Cake"
+        },
+        {
+          "file": "02-roti-blueberry-cheese.webp",
+          "alt": "Roti Blueberry Cheese Zona Gift Cake"
+        }
+      ]
+    },
+    "hampers-spesial": {
+      "image": "ig_post_03_Df6ARE-oNrN.webp",
+      "gallery": [
+        {
+          "file": "ig_post_03_Df6ARE-oNrN.webp",
+          "alt": "Hampers Spesial Zona Gift Cake"
+        },
+        {
+          "file": "tiktok_08_7707540120634756359.webp",
+          "alt": "Hampers edisi Hari Guru Zona Gift Cake"
+        }
+      ]
+    }
+  }
+}

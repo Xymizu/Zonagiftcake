@@ -3,6 +3,8 @@ import Logo from "./Logo.astro";
 import NavLink from "./NavLink.astro";
 import Button from "./Button.astro";
 import Icon from "./Icon.astro";
+import photos from "../data/photos.json";
+import { resolvePhoto } from "../data/resolvePhoto";
 
 interface NavItem {
   label: string;
@@ -29,7 +31,7 @@ const {
   ],
   activeHref = "#beranda",
   logoHref = "#beranda",
-  logoImage,
+  logoImage = resolvePhoto(photos.logo),
   whatsappHref = "#",
   brand = "Zona Gift Cake",
   tagline = "Cake and Bakery",
@@ -169,7 +171,7 @@ const {
       min-height: 72px;
       padding: 0 20px;
     }
-    .navbar__cta {
+    .navbar__actions :global(.navbar__cta) {
       display: none;
     }
     .navbar__drawer {

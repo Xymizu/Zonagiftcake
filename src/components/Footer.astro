@@ -2,6 +2,8 @@
 import Logo from "./Logo.astro";
 import Icon from "./Icon.astro";
 import Button from "./Button.astro";
+import photos from "../data/photos.json";
+import { resolvePhoto } from "../data/resolvePhoto";
 
 interface Props {
   logoImage?: string;
@@ -9,7 +11,7 @@ interface Props {
   class?: string;
 }
 
-const { logoImage, whatsappHref = "#", class: className } = Astro.props;
+const { logoImage = resolvePhoto(photos.logo), whatsappHref = "#", class: className } = Astro.props;
 
 const address = [
   "Jl. Panyadap, Majalaya — depan SMAN 1 Majalaya",
