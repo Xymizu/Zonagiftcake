@@ -13,5 +13,8 @@
   },
   "dependencies": {
     "astro": "^5.18.2"
+  },
+  "devDependencies": {
+    "lucide-static": "^1.89.0"
   }
 }

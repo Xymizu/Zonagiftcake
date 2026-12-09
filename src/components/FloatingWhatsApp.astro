@@ -1,0 +1,71 @@
+---
+import Icon from "./Icon.astro";
+
+interface Props {
+  href?: string;
+  label?: string;
+  class?: string;
+}
+
+const { href = "#", label = "Chat admin", class: className } = Astro.props;
+---
+
+<a
+  href={href}
+  class:list={["fab", className]}
+  aria-label={`WhatsApp — ${label}`}
+  target="_blank"
+  rel="noopener noreferrer"
+>
+  <Icon name="whatsapp" size={28} class="fab__icon" />
+  <span class="fab__label">{label}</span>
+</a>
+
+<style>
+  .fab {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 60;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    height: 60px;
+    padding: 0 16px;
+    border-radius: var(--radius-full);
+    background: var(--action-whatsapp);
+    color: var(--text-inverse);
+    box-shadow: var(--shadow-float);
+    text-decoration: none;
+    overflow: hidden;
+    transition: background-color 0.2s ease;
+  }
+
+  .fab:hover {
+    background: var(--action-whatsapp-hover);
+  }
+
+  .fab__icon {
+    flex-shrink: 0;
+  }
+
+  .fab__label {
+    max-width: 0;
+    opacity: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 600;
+    transition:
+      max-width 0.25s ease,
+      opacity 0.2s ease,
+      margin-left 0.25s ease;
+  }
+
+  .fab:hover .fab__label,
+  .fab:focus-visible .fab__label {
+    max-width: 140px;
+    opacity: 1;
+  }
+</style>

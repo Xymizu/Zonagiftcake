@@ -1,0 +1,118 @@
+---
+import Icon from "./Icon.astro";
+
+interface Props {
+  quote: string;
+  name: string;
+  initials?: string;
+  source?: string;
+  rating?: number;
+  class?: string;
+}
+
+const {
+  quote,
+  name,
+  initials,
+  source = "Ulasan Google",
+  rating = 5,
+  class: className,
+} = Astro.props;
+
+const letters =
+  initials ??
+  name
+    .split(" ")
+    .slice(0, 2)
+    .map((word) => word[0]?.toUpperCase() ?? "")
+    .join("");
+---
+
+<figure class:list={["testimonial", className]}>
+  <div class="testimonial__rating" role="img" aria-label={`${rating} dari 5 bintang`}>
+    {Array.from({ length: rating }).map(() => (
+      <Icon name="star" size={18} filled class="testimonial__star" />
+    ))}
+  </div>
+
+  <blockquote class="testimonial__quote">“{quote}”</blockquote>
+
+  <figcaption class="testimonial__author">
+    <span class="testimonial__avatar" aria-hidden="true">{letters}</span>
+    <span class="testimonial__meta">
+      <span class="testimonial__name">{name}</span>
+      <span class="testimonial__source">{source}</span>
+    </span>
+  </figcaption>
+</figure>
+
+<style>
+  .testimonial {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    width: 100%;
+    max-width: 400px;
+    padding: 32px;
+    background: var(--surface-card);
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-lg);
+  }
+
+  .testimonial__rating {
+    display: flex;
+    gap: 4px;
+    color: var(--accent-rose);
+  }
+
+  .testimonial__star {
+    flex-shrink: 0;
+  }
+
+  .testimonial__quote {
+    margin: 0;
+    font-family: var(--font-body);
+    font-size: 20px;
+    line-height: 1.5;
+    color: var(--text-primary);
+  }
+
+  .testimonial__author {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .testimonial__avatar {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    border-radius: var(--radius-full);
+    background: var(--bg-accent);
+    color: var(--text-accent);
+    font-family: var(--font-body);
+    font-size: 15px;
+    font-weight: 500;
+  }
+
+  .testimonial__meta {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .testimonial__name {
+    font-family: var(--font-body);
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--text-primary);
+  }
+
+  .testimonial__source {
+    font-family: var(--font-body);
+    font-size: 14px;
+    color: var(--text-secondary);
+  }
+</style>

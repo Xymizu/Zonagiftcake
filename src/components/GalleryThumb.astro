@@ -1,0 +1,65 @@
+---
+interface Props {
+  src?: string;
+  alt?: string;
+  href?: string;
+  active?: boolean;
+  class?: string;
+}
+
+const { src, alt = "", href, active = false, class: className } = Astro.props;
+const Tag = href ? "a" : "button";
+---
+
+<Tag
+  class:list={["thumb", { "is-active": active }, className]}
+  {...(href ? { href } : { type: "button" })}
+  aria-pressed={href ? undefined : active}
+>
+  {src ? (
+    <img class="thumb__img" src={src} alt={alt} loading="lazy" />
+  ) : (
+    <span class="thumb__img thumb__img--ph" aria-hidden="true"></span>
+  )}
+</Tag>
+
+<style>
+  .thumb {
+    position: relative;
+    display: block;
+    width: 88px;
+    height: 88px;
+    padding: 0;
+    border: 0;
+    border-radius: 14px;
+    overflow: hidden;
+    opacity: 0.65;
+    cursor: pointer;
+    background: var(--bg-subtle);
+    transition:
+      opacity 0.18s ease,
+      outline-color 0.18s ease;
+    outline: 2px solid transparent;
+    outline-offset: 2px;
+  }
+
+  .thumb:hover {
+    opacity: 1;
+  }
+
+  .thumb.is-active {
+    opacity: 1;
+    outline-color: var(--accent-rose);
+  }
+
+  .thumb__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .thumb__img--ph {
+    background: linear-gradient(135deg, var(--cream-200), var(--accent-blush));
+  }
+</style>

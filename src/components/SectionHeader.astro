@@ -1,0 +1,65 @@
+---
+interface Props {
+  overline?: string;
+  title: string;
+  description?: string;
+  align?: "left" | "center";
+  as?: "h1" | "h2" | "h3";
+  class?: string;
+}
+
+const { overline, title, description, align = "left", as: Heading = "h2", class: className } = Astro.props;
+---
+
+<div class:list={["section-header", `section-header--${align}`, className]}>
+  {overline && <span class="section-header__overline">{overline}</span>}
+  <Heading class="section-header__title">{title}</Heading>
+  {description && <p class="section-header__desc">{description}</p>}
+</div>
+
+<style>
+  .section-header {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .section-header--center {
+    align-items: center;
+    text-align: center;
+  }
+
+  .section-header__overline {
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text-accent);
+  }
+
+  .section-header__title {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: 44px;
+    line-height: 1.15;
+    letter-spacing: -0.5px;
+    color: var(--text-primary);
+  }
+
+  .section-header__desc {
+    font-family: var(--font-body);
+    font-size: 18px;
+    line-height: 1.6;
+    color: var(--text-secondary);
+  }
+
+  @media (max-width: 767px) {
+    .section-header__title {
+      font-size: 32px;
+    }
+    .section-header__desc {
+      font-size: 16px;
+    }
+  }
+</style>

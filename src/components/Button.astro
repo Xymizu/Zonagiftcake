@@ -1,0 +1,112 @@
+---
+import Icon from "./Icon.astro";
+
+interface Props {
+  variant?: "primary" | "secondary" | "ghost" | "whatsapp";
+  size?: "L" | "M";
+  href?: string;
+  icon?: boolean;
+  iconName?: string;
+  type?: "button" | "submit" | "reset";
+  class?: string;
+}
+
+const {
+  variant = "primary",
+  size = "L",
+  href,
+  icon = false,
+  iconName = "arrow-right",
+  type = "button",
+  class: className,
+} = Astro.props;
+
+const Tag = href ? "a" : "button";
+const iconSize = size === "L" ? 20 : 18;
+
+const attrs = href ? { href } : { type };
+---
+
+<Tag
+  class:list={["btn", `btn--${variant}`, `btn--${size}`, className]}
+  {...attrs}
+>
+  <slot />
+  {icon && <Icon name={iconName} size={iconSize} class="btn__icon" />}
+</Tag>
+
+<style>
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    border: 0;
+    border-radius: var(--radius-full);
+    font-family: var(--font-body);
+    font-weight: 600;
+    letter-spacing: 0.2px;
+    line-height: 1;
+    text-align: center;
+    white-space: nowrap;
+    text-decoration: none;
+    transition:
+      background-color 0.18s ease,
+      color 0.18s ease,
+      border-color 0.18s ease;
+  }
+
+  .btn--L {
+    padding: 16px 28px;
+    font-size: 16px;
+    min-height: 48px;
+  }
+
+  .btn--M {
+    padding: 12px 20px;
+    font-size: 14px;
+    min-height: 38px;
+  }
+
+  /* Primary */
+  .btn--primary {
+    background: var(--action-primary);
+    color: var(--text-inverse);
+  }
+  .btn--primary:hover {
+    background: var(--action-primary-hover);
+  }
+
+  /* Secondary */
+  .btn--secondary {
+    background: var(--surface-card);
+    color: var(--text-primary);
+    border: 1.25px solid var(--border-strong);
+  }
+  .btn--secondary:hover {
+    background: var(--action-secondary-hover);
+    border-color: var(--action-primary);
+  }
+
+  /* Ghost */
+  .btn--ghost {
+    background: transparent;
+    color: var(--text-primary);
+  }
+  .btn--ghost:hover {
+    background: var(--action-secondary-hover);
+  }
+
+  /* WhatsApp */
+  .btn--whatsapp {
+    background: var(--action-whatsapp);
+    color: var(--text-inverse);
+  }
+  .btn--whatsapp:hover {
+    background: var(--action-whatsapp-hover);
+  }
+
+  .btn :global(.btn__icon) {
+    flex-shrink: 0;
+  }
+</style>

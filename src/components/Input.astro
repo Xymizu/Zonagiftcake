@@ -1,0 +1,94 @@
+---
+interface Props {
+  label: string;
+  type?: "text" | "email" | "tel" | "textarea";
+  name?: string;
+  id?: string;
+  placeholder?: string;
+  required?: boolean;
+  rows?: number;
+  class?: string;
+}
+
+const {
+  label,
+  type = "text",
+  name,
+  id,
+  placeholder,
+  required = false,
+  rows = 4,
+  class: className,
+} = Astro.props;
+
+const fieldId = id ?? name ?? label.toLowerCase().replace(/\s+/g, "-");
+const isTextarea = type === "textarea";
+---
+
+<label class:list={["field", className]} for={fieldId}>
+  <span class="field__label">{label}</span>
+  {isTextarea ? (
+    <textarea
+      class="field__control"
+      id={fieldId}
+      name={name ?? fieldId}
+      placeholder={placeholder}
+      rows={rows}
+      required={required}
+    ></textarea>
+  ) : (
+    <input
+      class="field__control"
+      id={fieldId}
+      name={name ?? fieldId}
+      type={type}
+      placeholder={placeholder}
+      required={required}
+    />
+  )}
+</label>
+
+<style>
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .field__label {
+    font-family: var(--font-body);
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-primary);
+  }
+
+  .field__control {
+    width: 100%;
+    padding: 14px 16px;
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-md);
+    background: var(--surface-card);
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.6;
+    resize: vertical;
+    transition:
+      border-color 0.18s ease,
+      box-shadow 0.18s ease;
+  }
+
+  .field__control::placeholder {
+    color: var(--text-secondary);
+  }
+
+  .field__control:focus {
+    outline: none;
+    border-color: var(--accent-rose);
+    box-shadow: 0 0 0 3px rgba(194, 105, 122, 0.18);
+  }
+
+  textarea.field__control {
+    min-height: 96px;
+  }
+</style>

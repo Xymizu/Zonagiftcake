@@ -1,16 +1,215 @@
 ---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Navbar from "../components/Navbar.astro";
+import Button from "../components/Button.astro";
+import Logo from "../components/Logo.astro";
+import NavLink from "../components/NavLink.astro";
+import CategoryChip from "../components/CategoryChip.astro";
+import FloatingWhatsApp from "../components/FloatingWhatsApp.astro";
+import SectionHeader from "../components/SectionHeader.astro";
+import ProductCard from "../components/ProductCard.astro";
+import TestimonialCard from "../components/TestimonialCard.astro";
+import FeatureItem from "../components/FeatureItem.astro";
+import InfoRow from "../components/InfoRow.astro";
+import GalleryThumb from "../components/GalleryThumb.astro";
+import Input from "../components/Input.astro";
+import Footer from "../components/Footer.astro";
+
+const products = [
+  {
+    category: "Custom Cake",
+    title: "Custom Cake",
+    description: "Bebas request tema, desain, dan warna.",
+    price: "Rp70.000–270.000",
+    badge: "Pre-order H-1",
+  },
+  {
+    category: "Italian Wedding Cake",
+    title: "Italian Wedding Cake",
+    description: "Tingkat elegan untuk akad dan resepsi.",
+    price: "Rp350.000–1.200.000",
+    badge: "Pre-order H-3",
+  },
+  {
+    category: "Hampers",
+    title: "Hampers & Gift Box",
+    description: "Paket kue dan dessert untuk hadiah.",
+    price: "Rp85.000–250.000",
+    badge: "Pre-order H-2",
+  },
+];
+
+const features = [
+  { icon: "palette", title: "Desain Bebas Request", description: "Tema, warna, dan dekorasi menyesuaikan momenmu." },
+  { icon: "calendar", title: "Pre-order Terjadwal", description: "Pesan lebih awal agar siap tepat waktu." },
+  { icon: "truck", title: "Antar Bandung Raya", description: "Pengiriman aman untuk area Bandung Raya." },
+];
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<BaseLayout>
+  <Navbar />
+
+  <main>
+    <section class="hero container">
+      <SectionHeader
+        align="center"
+        overline="Cake and Bakery · Majalaya"
+        title="Kue rumahan untuk momen spesialmu"
+        description="Custom cake, italian wedding cake, dessert, roti, dan hampers — dibuat dengan bahan pilihan."
+        as="h1"
+      />
+      <div class="row">
+        <Button variant="primary" size="L" icon>Lihat Menu</Button>
+        <Button variant="secondary" size="L">Tentang Kami</Button>
+        <Button variant="ghost" size="L">Kontak</Button>
+        <Button variant="whatsapp" size="L" icon iconName="whatsapp">Pesan via WhatsApp</Button>
+      </div>
+      <div class="row">
+        <Button variant="primary" size="M">Size M</Button>
+        <Button variant="secondary" size="M">Secondary M</Button>
+        <Button variant="whatsapp" size="M" icon iconName="whatsapp">WhatsApp M</Button>
+      </div>
+    </section>
+
+    <section class="container">
+      <SectionHeader overline="Menu pilihan" title="Katalog produk" description="Pilih kategori sesuai kebutuhanmu." />
+      <div class="chips">
+        <CategoryChip label="Semua" active />
+        <CategoryChip label="Custom Cake" />
+        <CategoryChip label="Wedding Cake" />
+        <CategoryChip label="Hampers" />
+      </div>
+      <div class="grid-cards">
+        {products.map((product) => (
+          <ProductCard {...product} />
+        ))}
+      </div>
+    </section>
+
+    <section class="container">
+      <SectionHeader overline="Kenapa Zona Gift Cake" title="Alasan pelanggan memilih kami" />
+      <div class="grid-cards">
+        {features.map((feature) => (
+          <FeatureItem {...feature} />
+        ))}
+      </div>
+    </section>
+
+    <section class="container">
+      <SectionHeader overline="Kata mereka" title="Testimoni pelanggan" align="center" />
+      <div class="grid-cards">
+        <TestimonialCard
+          quote="Kuenya cantik dan rasanya enak banget, sesuai request desainnya."
+          name="Rina Nuraeni"
+          source="Ulasan Google"
+        />
+        <TestimonialCard
+          quote="Pelayanannya ramah, pesanan selesai tepat waktu."
+          name="Dewi Kartika"
+          source="Ulasan Google"
+        />
+      </div>
+    </section>
+
+    <section class="container">
+      <SectionHeader overline="Kontak & Lokasi" title="Kunjungi toko kami" />
+      <div class="info-grid">
+        <InfoRow icon="map-pin" label="Alamat" value="Jl. Panyadap, Majalaya — depan SMAN 1 Majalaya" />
+        <InfoRow icon="clock" label="Jam Buka" value="Senin–Sabtu · 11.00–18.00 (Minggu libur)" />
+        <InfoRow icon="phone" label="Telepon" value="0882-0014-56760" href="tel:0882001456760" />
+        <InfoRow icon="store" label="Toko" value="Mini store kue, Majalaya" />
+      </div>
+    </section>
+
+    <section class="container">
+      <SectionHeader overline="Galeri" title="Contoh kue kami" />
+      <div class="row">
+        <GalleryThumb active />
+        <GalleryThumb />
+        <GalleryThumb />
+        <GalleryThumb />
+      </div>
+    </section>
+
+    <section class="container">
+      <SectionHeader overline="Hubungi kami" title="Kirim pesan" />
+      <form class="form">
+        <Input label="Nama" name="nama" placeholder="Tulis nama kamu" required />
+        <Input label="Email" type="email" name="email" placeholder="nama@email.com" />
+        <Input label="Pesan" type="textarea" name="pesan" placeholder="Ceritakan kebutuhan pesananmu" />
+        <div class="row">
+          <Button type="submit" variant="primary" size="L" icon>Kirim Pesan</Button>
+        </div>
+      </form>
+    </section>
+
+    <section class="container">
+      <SectionHeader overline="Logo & NavLink" title="Komponen navigasi" />
+      <div class="row row--space">
+        <Logo />
+        <div class="row">
+          <NavLink label="Beranda" active />
+          <NavLink label="Tentang Kami" />
+          <NavLink label="Menu" />
+          <NavLink label="Kontak" />
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+  <FloatingWhatsApp />
+</BaseLayout>
+
+<style>
+  .container {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 64px clamp(24px, 5vw, 80px);
+  }
+
+  .hero {
+    align-items: center;
+    text-align: center;
+    padding-top: 96px;
+  }
+
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    align-items: center;
+  }
+
+  .row--space {
+    justify-content: space-between;
+  }
+
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .grid-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 24px;
+  }
+
+  .info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 24px;
+  }
+
+  .form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    max-width: 480px;
+  }
+</style>
