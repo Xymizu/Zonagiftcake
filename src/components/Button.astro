@@ -23,8 +23,14 @@ const {
 
 const Tag = href ? "a" : "button";
 const iconSize = size === "L" ? 20 : 18;
+const isExternal = href?.startsWith("http");
 
-const attrs = href ? { href } : { type };
+const attrs = href
+  ? {
+      href,
+      ...(isExternal ? { target: "_blank", rel: "noopener noreferrer" } : {}),
+    }
+  : { type };
 ---
 
 <Tag
