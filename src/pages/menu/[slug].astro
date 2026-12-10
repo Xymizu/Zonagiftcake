@@ -10,7 +10,9 @@ import SectionHeader from "../../components/SectionHeader.astro";
 import ProductCard from "../../components/ProductCard.astro";
 import Footer from "../../components/Footer.astro";
 import FloatingWhatsApp from "../../components/FloatingWhatsApp.astro";
+import { Image, getImage } from "astro:assets";
 import { products, getProductBySlug, type ProductItem } from "../../data/products";
+import { SITE, BUSINESS_ID, absoluteUrl } from "../../data/site";
 
 export function getStaticPaths() {
   return products.map((product) => ({
@@ -46,11 +48,75 @@ const defaultProductQuery = defaultVariant
   ? `${product.title} (${defaultVariant})`
   : product.title;
 const defaultWaHref = `/kontak?produk=${encodeURIComponent(defaultProductQuery)}#form-pesanan`;
+
+// Galeri: versi besar tiap foto (untuk ganti foto utama saat thumbnail diklik)
+const MAIN_WIDTHS = [400, 620, 900, 1240];
+const MAIN_SIZES = "(max-width: 1023px) 100vw, 620px";
+const mainImage = product.gallery[0] ?? { src: product.image, alt: product.title };
+const galleryFull = await Promise.all(
+  product.gallery.map((img) => getImage({ src: img.src, widths: MAIN_WIDTHS, sizes: MAIN_SIZES })),
+);
+
+// Structured data
+const pageUrl = absoluteUrl(`/menu/${product.slug}`);
+const productImages = await Promise.all(
+  product.gallery.map((img) =>
+    getImage({ src: img.src, width: Math.min(1200, img.src.width), format: "jpeg", quality: 72 }),
+  ),
+);
+
+function parsePrices(price: string): number[] {
+  return (price.match(/\d{1,3}(?:\.\d{3})+/g) ?? []).map((n) => Number(n.replace(/\./g, "")));
+}
+const prices = parsePrices(product.price);
+const offerBase = {
+  priceCurrency: "IDR",
+  availability: "https://schema.org/InStock",
+  url: pageUrl,
+  seller: { "@id": BUSINESS_ID },
+};
+const offers =
+  prices.length >= 2
+    ? {
+        "@type": "AggregateOffer",
+        lowPrice: Math.min(...prices),
+        highPrice: Math.max(...prices),
+        ...offerBase,
+      }
+    : prices.length === 1
+      ? { "@type": "Offer", price: prices[0], ...offerBase }
+      : undefined;
+
+const productSchema = {
+  "@context": "https://schema.org",
+  "@type": "Product",
+  name: product.title,
+  description: product.longDescription,
+  category: product.category,
+  url: pageUrl,
+  image: productImages.map((img) => absoluteUrl(img.src)),
+  brand: { "@type": "Brand", name: SITE.name },
+  ...(offers ? { offers } : {}),
+};
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Beranda", item: absoluteUrl("/") },
+    { "@type": "ListItem", position: 2, name: "Menu", item: absoluteUrl("/menu") },
+    { "@type": "ListItem", position: 3, name: product.title, item: pageUrl },
+  ],
+};
 ---
 
 <BaseLayout
-  title={`${product.title} — Zona Gift Cake`}
+  title={`${product.title} Majalaya | Zona Gift Cake`}
   description={`${product.title} Zona Gift Cake Majalaya (${product.price}). ${product.description}`}
+  image={mainImage.src}
+  imageAlt={mainImage.alt}
+  ogType="product"
+  jsonLd={[productSchema, breadcrumbSchema]}
 >
   <Navbar items={navItems} activeHref="/menu" logoHref="/" whatsappHref={WA_FORM} />
 
@@ -58,6 +124,10 @@ const defaultWaHref = `/kontak?produk=${encodeURIComponent(defaultProductQuery)}
     <section class="product-section">
       <div class="container">
         <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a class="breadcrumb__link" href="/">Beranda</a>
+          <span class="breadcrumb__sep" aria-hidden="true">
+            <Icon name="chevron-right" size={14} />
+          </span>
           <a class="breadcrumb__link" href="/menu">Menu</a>
           <span class="breadcrumb__sep" aria-hidden="true">
             <Icon name="chevron-right" size={14} />
@@ -67,11 +137,15 @@ const defaultWaHref = `/kontak?produk=${encodeURIComponent(defaultProductQuery)}
 
         <div class="product-content">
           <div class="gallery">
-            <img
+            <Image
               id="main-product-photo"
               class="gallery__main"
-              src={product.gallery[0]?.src ?? product.image}
-              alt={product.gallery[0]?.alt ?? product.title}
+              src={mainImage.src}
+              alt={mainImage.alt}
+              widths={MAIN_WIDTHS}
+              sizes={MAIN_SIZES}
+              loading="eager"
+              fetchpriority="high"
             />
             {product.gallery.length > 1 && (
               <div class="gallery__thumbs" role="group" aria-label={`Galeri foto ${product.title}`}>
@@ -81,6 +155,10 @@ const defaultWaHref = `/kontak?produk=${encodeURIComponent(defaultProductQuery)}
                     alt={img.alt}
                     active={i === 0}
                     class="gallery-thumb-btn"
+                    data={{
+                      "full-src": galleryFull[i].src,
+                      "full-srcset": galleryFull[i].srcSet.attribute,
+                    }}
                   />
                 ))}
               </div>
@@ -201,7 +279,9 @@ const defaultWaHref = `/kontak?produk=${encodeURIComponent(defaultProductQuery)}
     btn.addEventListener("click", () => {
       const img = btn.querySelector("img");
       if (!img || !(mainPhoto instanceof HTMLImageElement)) return;
-      mainPhoto.src = img.src;
+      const fullSrcset = btn.getAttribute("data-full-srcset");
+      if (fullSrcset) mainPhoto.srcset = fullSrcset;
+      mainPhoto.src = btn.getAttribute("data-full-src") || img.src;
       mainPhoto.alt = img.alt;
       thumbBtns.forEach((b) => {
         b.classList.remove("is-active");

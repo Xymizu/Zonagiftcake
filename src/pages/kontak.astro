@@ -8,10 +8,11 @@ import Button from "../components/Button.astro";
 import Icon from "../components/Icon.astro";
 import Footer from "../components/Footer.astro";
 import FloatingWhatsApp from "../components/FloatingWhatsApp.astro";
+import { Image } from "astro:assets";
 import photos from "../data/photos.json";
-import { resolvePhoto } from "../data/resolvePhoto";
+import { resolveImage } from "../data/resolvePhoto";
 
-const landmarkImgSrc = resolvePhoto(photos.kontak.landmark);
+const landmarkImgSrc = resolveImage(photos.kontak.landmark);
 
 const WA = "https://wa.me/62882001456760";
 const WA_FORM = "/kontak#form-pesanan";
@@ -44,7 +45,7 @@ const contactInfo = [
     icon: "whatsapp",
     label: "WhatsApp",
     value: "0882-0014-56760",
-    href: "#form-pesanan",
+    href: WA,
   },
   {
     icon: "instagram",
@@ -77,6 +78,8 @@ const orderRules = [
 <BaseLayout
   title="Kontak & Lokasi — Zona Gift Cake"
   description="Mampir ke mini store Zona Gift Cake di Jl. Panyadap, depan SMAN 1 Majalaya, atau kirim detail pesanan langsung lewat WhatsApp 0882-0014-56760."
+  image={landmarkImgSrc}
+  imageAlt="Tampak depan toko Zona Gift Cake di depan SMAN 1 Majalaya"
 >
   <Navbar
     items={navItems}
@@ -133,11 +136,12 @@ const orderRules = [
           </div>
 
           <div class="landmark-card">
-            <img
+            <Image
               class="landmark-card__thumb"
               src={landmarkImgSrc}
               alt="Tampak depan toko Zona Gift Cake di depan SMAN 1 Majalaya"
-              loading="lazy"
+              width={96}
+              densities={[1, 2]}
             />
             <div class="landmark-card__text">
               <span class="landmark-card__label">Patokan</span>

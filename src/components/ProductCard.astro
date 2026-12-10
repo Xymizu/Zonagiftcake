@@ -1,8 +1,10 @@
 ---
+import type { ImageMetadata } from "astro";
+import { Image } from "astro:assets";
 import Icon from "./Icon.astro";
 
 interface Props {
-  image?: string;
+  image?: ImageMetadata;
   category: string;
   title: string;
   description?: string;
@@ -18,7 +20,13 @@ const { image, category, title, description, price, href = "#", badge, class: cl
 <article class:list={["product-card", className]}>
   <div class="product-card__media">
     {image ? (
-      <img class="product-card__img" src={image} alt={title} loading="lazy" />
+      <Image
+        class="product-card__img"
+        src={image}
+        alt={title}
+        widths={[320, 480, 640, 800]}
+        sizes="(max-width: 639px) 90vw, (max-width: 1023px) 50vw, 340px"
+      />
     ) : (
       <span class="product-card__img product-card__img--ph" aria-hidden="true"></span>
     )}

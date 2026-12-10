@@ -5,11 +5,12 @@ import Button from "../components/Button.astro";
 import SectionHeader from "../components/SectionHeader.astro";
 import Footer from "../components/Footer.astro";
 import FloatingWhatsApp from "../components/FloatingWhatsApp.astro";
+import { Image } from "astro:assets";
 import photos from "../data/photos.json";
-import { resolvePhoto } from "../data/resolvePhoto";
+import { resolveImage } from "../data/resolvePhoto";
 
-const heroLeftSrc = resolvePhoto(photos.tentang.heroLeft);
-const heroRightSrc = resolvePhoto(photos.tentang.heroRight);
+const heroLeftSrc = resolveImage(photos.tentang.heroLeft);
+const heroRightSrc = resolveImage(photos.tentang.heroRight);
 
 const WA = "/kontak#form-pesanan";
 
@@ -24,13 +25,13 @@ const timeline = [
   {
     year: "2024",
     title: "Awal mula",
-    desc: "2024 menjadi awal perjalanan kami. Berawal dari hobi dan keinginan sederhana untuk menghadirkan produk yang manis dan berkesan, [Nama Pendiri] memulai usaha ini dari rumah dengan modal kecil dan semangat besar",
+    desc: "2024 menjadi awal perjalanan kami. Berawal dari hobi dan keinginan sederhana untuk menghadirkan produk yang manis dan berkesan, kami memulai usaha ini dari rumah dengan modal kecil dan semangat besar.",
     highlight: true,
   },
   {
     year: "2025",
     title: "Melayani momen Lebaran",
-    desc: "Highlight Instagram “Eid2025” menunjukkan kami sudah melayani pelanggan sejak 2025.",
+    desc: "Mulai melayani pesanan kue dan hampers untuk momen Lebaran 2025.",
   },
   {
     year: "Juni 2026",
@@ -46,18 +47,20 @@ const timeline = [
 
 const categories = Object.entries(photos.tentang.categories).map(([label, file]) => ({
   label,
-  image: resolvePhoto(file),
+  image: resolveImage(file),
 }));
 
 const storePhotos = photos.tentang.store.map((item) => ({
   name: item.name,
-  image: resolvePhoto(item.file),
+  image: resolveImage(item.file),
 }));
 ---
 
 <BaseLayout
   title="Tentang Kami — Zona Gift Cake"
   description="Cerita kecil dari Majalaya: Zona Gift Cake adalah mini store kue di Jl. Panyadap, depan SMAN 1 Majalaya. Custom cake, italian wedding cake, dessert, roti, dan hampers."
+  image={heroLeftSrc}
+  imageAlt="Suasana mini store Zona Gift Cake"
 >
   <Navbar
     items={navItems}
@@ -81,8 +84,23 @@ const storePhotos = photos.tentang.store.map((item) => ({
         </div>
 
         <div class="about-hero__photos">
-          <img class="about-hero__photo" src={heroLeftSrc} alt="Suasana mini store Zona Gift Cake" />
-          <img class="about-hero__photo" src={heroRightSrc} alt="Koleksi kue di Zona Gift Cake" />
+          <Image
+            class="about-hero__photo"
+            src={heroLeftSrc}
+            alt="Suasana mini store Zona Gift Cake"
+            widths={[320, 640, 900]}
+            sizes="(max-width: 1023px) 50vw, 320px"
+            loading="eager"
+            fetchpriority="high"
+          />
+          <Image
+            class="about-hero__photo"
+            src={heroRightSrc}
+            alt="Koleksi kue di Zona Gift Cake"
+            widths={[320, 640, 900]}
+            sizes="(max-width: 1023px) 50vw, 320px"
+            loading="eager"
+          />
         </div>
       </div>
     </section>
@@ -93,7 +111,7 @@ const storePhotos = photos.tentang.store.map((item) => ({
           <SectionHeader
             overline="Perjalanan kami"
             title="Langkah demi langkah"
-            description="Hanya fakta yang tercatat di media sosial kami. Bagian bertanda placeholder diisi oleh pemilik."
+            description="Perjalanan Zona Gift Cake dari dapur rumahan hingga mini store di Majalaya."
             align="center"
           />
         </div>
@@ -119,7 +137,13 @@ const storePhotos = photos.tentang.store.map((item) => ({
         <div class="category-grid">
           {categories.map((item) => (
             <div class="category-tile">
-              <img class="category-tile__img" src={item.image} alt={item.label} loading="lazy" />
+              <Image
+                class="category-tile__img"
+                src={item.image}
+                alt={item.label}
+                widths={[300, 450, 640]}
+                sizes="(max-width: 1023px) 50vw, 420px"
+              />
               <span class="category-tile__label">{item.label}</span>
             </div>
           ))}
@@ -144,7 +168,13 @@ const storePhotos = photos.tentang.store.map((item) => ({
 
         <div class="store-grid">
           {storePhotos.map((item) => (
-            <img class="store-photo" src={item.image} alt={item.name} loading="lazy" />
+            <Image
+              class="store-photo"
+              src={item.image}
+              alt={item.name}
+              widths={[300, 450, 640]}
+              sizes="(max-width: 1023px) 50vw, 320px"
+            />
           ))}
         </div>
       </div>

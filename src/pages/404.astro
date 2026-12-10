@@ -1,0 +1,88 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Navbar from "../components/Navbar.astro";
+import Button from "../components/Button.astro";
+import Footer from "../components/Footer.astro";
+
+const WA = "/kontak#form-pesanan";
+---
+
+<BaseLayout
+  title="Halaman tidak ditemukan — Zona Gift Cake"
+  description="Halaman yang kamu cari tidak ada. Lihat menu dan harga Zona Gift Cake atau hubungi admin lewat WhatsApp."
+  noindex
+>
+  <Navbar activeHref="" whatsappHref={WA} />
+
+  <main class="notfound">
+    <div class="notfound__inner">
+      <span class="notfound__code">404</span>
+      <h1 class="notfound__title">Ups, halaman ini tidak ditemukan</h1>
+      <p class="notfound__desc">
+        Mungkin tautannya sudah berubah. Yuk, lihat menu kami atau kembali ke beranda.
+      </p>
+      <div class="notfound__actions">
+        <Button variant="primary" size="L" href="/menu" icon>Lihat Menu</Button>
+        <Button variant="secondary" size="L" href="/">Ke Beranda</Button>
+      </div>
+    </div>
+  </main>
+
+  <Footer whatsappHref={WA} />
+</BaseLayout>
+
+<style>
+  .notfound {
+    padding: 120px 20px;
+    background: var(--bg-page);
+  }
+
+  .notfound__inner {
+    max-width: 640px;
+    margin-inline: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    text-align: center;
+  }
+
+  .notfound__code {
+    font-family: var(--font-script);
+    font-size: 64px;
+    line-height: 1;
+    color: var(--accent-rose);
+  }
+
+  .notfound__title {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: 44px;
+    line-height: 1.15;
+    color: var(--text-primary);
+  }
+
+  .notfound__desc {
+    font-family: var(--font-body);
+    font-size: 18px;
+    line-height: 1.6;
+    color: var(--text-secondary);
+  }
+
+  .notfound__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+  }
+
+  @media (max-width: 639px) {
+    .notfound {
+      padding: 72px 20px;
+    }
+
+    .notfound__title {
+      font-size: 32px;
+    }
+  }
+</style>

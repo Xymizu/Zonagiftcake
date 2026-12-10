@@ -9,6 +9,20 @@ import Button from "../components/Button.astro";
 import Footer from "../components/Footer.astro";
 import FloatingWhatsApp from "../components/FloatingWhatsApp.astro";
 import { products } from "../data/products";
+import { absoluteUrl } from "../data/site";
+
+const menuSchema = {
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  name: "Menu & Harga Zona Gift Cake",
+  numberOfItems: products.length,
+  itemListElement: products.map((item, idx) => ({
+    "@type": "ListItem",
+    position: idx + 1,
+    name: item.title,
+    url: absoluteUrl(`/menu/${item.slug}`),
+  })),
+};
 
 const WA = "/kontak#form-pesanan";
 
@@ -56,6 +70,7 @@ const orderRules = [
 <BaseLayout
   title="Menu & Harga — Zona Gift Cake"
   description="Daftar menu & harga Zona Gift Cake Majalaya: custom cake, cake 2 tier, bento cake, italian cake, cupcake, brownies, cheesekut, roti, dan hampers spesial."
+  jsonLd={menuSchema}
 >
   <Navbar
     items={navItems}

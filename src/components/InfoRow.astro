@@ -11,9 +11,13 @@ interface Props {
 
 const { icon, label, value, href, class: className } = Astro.props;
 const Tag = href ? "a" : "div";
+const isExternal = href ? /^https?:\/\//.test(href) : false;
+const linkAttrs = href
+  ? { href, ...(isExternal ? { target: "_blank", rel: "noopener noreferrer" } : {}) }
+  : {};
 ---
 
-<Tag class:list={["info-row", className]} {...(href ? { href } : {})}>
+<Tag class:list={["info-row", className]} {...linkAttrs}>
   <span class="info-row__bubble">
     <Icon name={icon} size={22} class="info-row__icon" />
   </span>
