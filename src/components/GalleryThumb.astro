@@ -1,23 +1,30 @@
 ---
+import type { ImageMetadata } from "astro";
+import { Image } from "astro:assets";
+
 interface Props {
-  src?: string;
+  src?: ImageMetadata;
   alt?: string;
   href?: string;
   active?: boolean;
   class?: string;
+  /** Atribut data-* tambahan, mis. URL versi besar untuk galeri utama. */
+  data?: Record<string, string>;
 }
 
-const { src, alt = "", href, active = false, class: className } = Astro.props;
+const { src, alt = "", href, active = false, class: className, data = {} } = Astro.props;
 const Tag = href ? "a" : "button";
+const dataAttrs = Object.fromEntries(Object.entries(data).map(([k, v]) => [`data-${k}`, v]));
 ---
 
 <Tag
   class:list={["thumb", { "is-active": active }, className]}
   {...(href ? { href } : { type: "button" })}
   aria-pressed={href ? undefined : active}
+  {...dataAttrs}
 >
   {src ? (
-    <img class="thumb__img" src={src} alt={alt} loading="lazy" />
+    <Image class="thumb__img" src={src} alt={alt} width={176} />
   ) : (
     <span class="thumb__img thumb__img--ph" aria-hidden="true"></span>
   )}

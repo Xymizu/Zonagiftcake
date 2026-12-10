@@ -1,8 +1,9 @@
+import type { ImageMetadata } from "astro";
 import photos from "./photos.json";
-import { resolvePhoto } from "./resolvePhoto";
+import { resolveImage } from "./resolvePhoto";
 
 export interface ProductGalleryImage {
-  src: string;
+  src: ImageMetadata;
   alt: string;
 }
 
@@ -21,7 +22,7 @@ export interface ProductItem {
   price: string;
   priceNote: string;
   badge?: string;
-  image: string;
+  image: ImageMetadata;
   gallery: ProductGalleryImage[];
   variantLabel?: string;
   variants?: string[];
@@ -37,9 +38,9 @@ type MenuPhotoKey = keyof typeof photos.menu;
 function media(slug: MenuPhotoKey) {
   const entry = photos.menu[slug];
   return {
-    image: resolvePhoto(entry.image),
+    image: resolveImage(entry.image),
     gallery: entry.gallery.map((g) => ({
-      src: resolvePhoto(g.file),
+      src: resolveImage(g.file),
       alt: g.alt,
     })),
   };

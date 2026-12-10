@@ -1,8 +1,11 @@
 ---
+import type { ImageMetadata } from "astro";
+import { Image } from "astro:assets";
+
 interface Props {
   variant?: "light" | "dark";
   href?: string;
-  imageSrc?: string;
+  imageSrc?: ImageMetadata;
   brand?: string;
   tagline?: string;
   class?: string;
@@ -22,7 +25,15 @@ const Tag = href ? "a" : "div";
 
 <Tag class:list={["logo", `logo--${variant}`, className]} {...(href ? { href } : {})}>
   {imageSrc ? (
-    <img class="logo__mark" src={imageSrc} alt={`${brand} logo`} width="44" height="44" />
+    <Image
+      class="logo__mark"
+      src={imageSrc}
+      alt={`Logo ${brand}`}
+      width={44}
+      height={44}
+      densities={[1, 2]}
+      loading="eager"
+    />
   ) : (
     <span class="logo__mark logo__mark--ph" aria-hidden="true">Z</span>
   )}

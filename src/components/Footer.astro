@@ -3,15 +3,16 @@ import Logo from "./Logo.astro";
 import Icon from "./Icon.astro";
 import Button from "./Button.astro";
 import photos from "../data/photos.json";
-import { resolvePhoto } from "../data/resolvePhoto";
+import { resolveImage } from "../data/resolvePhoto";
+import type { ImageMetadata } from "astro";
 
 interface Props {
-  logoImage?: string;
+  logoImage?: ImageMetadata;
   whatsappHref?: string;
   class?: string;
 }
 
-const { logoImage = resolvePhoto(photos.logo), whatsappHref = "/kontak#form-pesanan", class: className } = Astro.props;
+const { logoImage = resolveImage(photos.logo), whatsappHref = "/kontak#form-pesanan", class: className } = Astro.props;
 
 const address = [
   "Jl. Panyadap, Majalaya — depan SMAN 1 Majalaya",
@@ -21,7 +22,7 @@ const address = [
 ];
 
 const contacts = [
-  { label: "WhatsApp 0882-0014-56760", href: whatsappHref, external: false },
+  { label: "WhatsApp 0882-0014-56760", href: "https://wa.me/62882001456760", external: true },
   { label: "Instagram @zonagiftcake_bdg", href: "https://instagram.com/zonagiftcake_bdg", external: true },
   { label: "Katalog @katalogzonagiftcake", href: "https://instagram.com/katalogzonagiftcake", external: true },
   { label: "TikTok @zonagiftcake_bdg", href: "https://tiktok.com/@zonagiftcake_bdg", external: true },

@@ -10,14 +10,16 @@ import TestimonialCard from "../components/TestimonialCard.astro";
 import FeatureItem from "../components/FeatureItem.astro";
 import InfoRow from "../components/InfoRow.astro";
 import Footer from "../components/Footer.astro";
+import { Image } from "astro:assets";
 import photos from "../data/photos.json";
-import { resolvePhoto } from "../data/resolvePhoto";
+import { resolveImage } from "../data/resolvePhoto";
+import { SITE } from "../data/site";
 
-const heroMainSrc = resolvePhoto(photos.beranda.heroMain);
-const heroSideTopSrc = resolvePhoto(photos.beranda.heroSideTop);
-const heroSideBottomSrc = resolvePhoto(photos.beranda.heroSideBottom);
-const whyMomentSrc = resolvePhoto(photos.beranda.whyMoment);
-const storyStoreSrc = resolvePhoto(photos.beranda.storyStore);
+const heroMainSrc = resolveImage(photos.beranda.heroMain);
+const heroSideTopSrc = resolveImage(photos.beranda.heroSideTop);
+const heroSideBottomSrc = resolveImage(photos.beranda.heroSideBottom);
+const whyMomentSrc = resolveImage(photos.beranda.whyMoment);
+const storyStoreSrc = resolveImage(photos.beranda.storyStore);
 
 const WA = "/kontak#form-pesanan";
 const MAPS = "https://www.google.com/maps/search/?api=1&query=-7.0297363,107.7686517";
@@ -27,7 +29,7 @@ const IG = "https://instagram.com/zonagiftcake_bdg";
 
 const products = [
   {
-    image: resolvePhoto(photos.beranda.favorit["custom-cake"]),
+    image: resolveImage(photos.beranda.favorit["custom-cake"]),
     category: "Custom Cake",
     title: "Custom Cake",
     description:
@@ -37,7 +39,7 @@ const products = [
     href: "/menu/custom-cake",
   },
   {
-    image: resolvePhoto(photos.beranda.favorit["italian-cake"]),
+    image: resolveImage(photos.beranda.favorit["italian-cake"]),
     category: "Italian & Wedding",
     title: "Italian Cake",
     description:
@@ -46,7 +48,7 @@ const products = [
     href: "/menu/italian-cake",
   },
   {
-    image: resolvePhoto(photos.beranda.favorit["cheesekut"]),
+    image: resolveImage(photos.beranda.favorit["cheesekut"]),
     category: "Dessert Cup",
     title: "Cheesekut",
     description:
@@ -56,7 +58,7 @@ const products = [
     href: "/menu/cheesekut",
   },
   {
-    image: resolvePhoto(photos.beranda.favorit["hampers-spesial"]),
+    image: resolveImage(photos.beranda.favorit["hampers-spesial"]),
     category: "Hampers",
     title: "Hampers Spesial",
     description:
@@ -96,7 +98,7 @@ const features = [
 
 const gallery = photos.beranda.gallery.map((item) => ({
   name: item.name,
-  image: resolvePhoto(item.file),
+  image: resolveImage(item.file),
 }));
 
 const stats = [
@@ -148,7 +150,7 @@ const location = [
     icon: "whatsapp",
     label: "WhatsApp",
     value: "0882-0014-56760 (tidak melayani DM)",
-    href: WA,
+    href: SITE.whatsapp,
   },
   {
     icon: "truck",
@@ -200,10 +202,32 @@ const location = [
         </div>
 
         <div class="hero__photos">
-          <img class="hero__main" src={heroMainSrc} alt="Italian cake dan kue custom Zona Gift Cake" />
+          <Image
+            class="hero__main"
+            src={heroMainSrc}
+            alt="Italian cake dan kue custom Zona Gift Cake"
+            widths={[400, 760, 1000]}
+            sizes="(max-width: 639px) 100vw, (max-width: 1023px) 60vw, 380px"
+            loading="eager"
+            fetchpriority="high"
+          />
           <div class="hero__side">
-            <img class="hero__side-img" src={heroSideTopSrc} alt="Custom cake Zona Gift Cake" />
-            <img class="hero__side-img" src={heroSideBottomSrc} alt="Cupcake karakter Zona Gift Cake" />
+            <Image
+              class="hero__side-img"
+              src={heroSideTopSrc}
+              alt="Custom cake Zona Gift Cake"
+              widths={[260, 520]}
+              sizes="(max-width: 639px) 50vw, 252px"
+              loading="eager"
+            />
+            <Image
+              class="hero__side-img"
+              src={heroSideBottomSrc}
+              alt="Cupcake karakter Zona Gift Cake"
+              widths={[260, 520]}
+              sizes="(max-width: 639px) 50vw, 252px"
+              loading="eager"
+            />
           </div>
           <div class="hero__badge">
             <span class="hero__badge-icon"><Icon name="calendar" size={20} /></span>
@@ -239,11 +263,12 @@ const location = [
 
     <section class="section section--cream50">
       <div class="container why__inner">
-        <img
+        <Image
           class="why__img"
           src={whyMomentSrc}
           alt="Kue custom Zona Gift Cake"
-          loading="lazy"
+          widths={[520, 1040]}
+          sizes="520px"
         />
         <div class="why__text">
           <SectionHeader
@@ -271,7 +296,13 @@ const location = [
 
         <div class="gallery-grid">
           {gallery.map((item) => (
-            <img class="gallery__item" src={item.image} alt={item.name} loading="lazy" />
+            <Image
+              class="gallery__item"
+              src={item.image}
+              alt={item.name}
+              widths={[240, 400, 600]}
+              sizes="(max-width: 639px) 50vw, (max-width: 1023px) 33vw, 220px"
+            />
           ))}
         </div>
 
@@ -285,7 +316,13 @@ const location = [
 
     <section class="section section--cream50" id="tentang">
       <div class="container story__inner">
-        <img class="story__img" src={storyStoreSrc} alt="Mini store Zona Gift Cake di Majalaya" loading="lazy" />
+        <Image
+          class="story__img"
+          src={storyStoreSrc}
+          alt="Mini store Zona Gift Cake di Majalaya"
+          widths={[520, 800, 1040]}
+          sizes="(max-width: 1023px) 100vw, 520px"
+        />
         <div class="story__text">
           <span class="overline">Tentang kami</span>
           <h2 class="story__title">Mini store kue di depan SMAN 1 Majalaya</h2>
