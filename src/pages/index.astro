@@ -242,7 +242,7 @@ const location = [
 
     <section class="section section--cream100" id="menu">
       <div class="container">
-        <div class="center-head">
+        <div class="center-head" data-reveal>
           <SectionHeader
             align="center"
             overline="Menu pilihan"
@@ -251,11 +251,11 @@ const location = [
           />
         </div>
 
-        <div class="product-grid">
+        <div class="product-grid" data-reveal-stagger>
           {products.map((product) => <ProductCard {...product} />)}
         </div>
 
-        <div class="section-cta">
+        <div class="section-cta" data-reveal>
           <Button variant="secondary" size="L" href="/menu" icon>Lihat semua menu</Button>
         </div>
       </div>
@@ -269,8 +269,9 @@ const location = [
           alt="Kue custom Zona Gift Cake"
           widths={[520, 1040]}
           sizes="520px"
+          data-reveal
         />
-        <div class="why__text">
+        <div class="why__text" data-reveal>
           <SectionHeader
             overline="Kenapa Zona Gift Cake"
             title="Dibuat sesuai momenmu"
@@ -285,7 +286,7 @@ const location = [
 
     <section class="section section--cream100">
       <div class="container">
-        <div class="center-head">
+        <div class="center-head" data-reveal>
           <SectionHeader
             align="center"
             overline="Galeri"
@@ -294,19 +295,21 @@ const location = [
           />
         </div>
 
-        <div class="gallery-grid">
+        <div class="gallery-grid" data-reveal-stagger>
           {gallery.map((item) => (
-            <Image
-              class="gallery__item"
-              src={item.image}
-              alt={item.name}
-              widths={[240, 400, 600]}
-              sizes="(max-width: 639px) 50vw, (max-width: 1023px) 33vw, 220px"
-            />
+            <div class="gallery__frame">
+              <Image
+                class="gallery__item"
+                src={item.image}
+                alt={item.name}
+                widths={[240, 400, 600]}
+                sizes="(max-width: 639px) 50vw, (max-width: 1023px) 33vw, 220px"
+              />
+            </div>
           ))}
         </div>
 
-        <div class="section-cta">
+        <div class="section-cta" data-reveal>
           <Button variant="secondary" size="L" href={IG} icon iconName="instagram">
             Lihat di Instagram @zonagiftcake_bdg
           </Button>
@@ -322,8 +325,9 @@ const location = [
           alt="Mini store Zona Gift Cake di Majalaya"
           widths={[520, 800, 1040]}
           sizes="(max-width: 1023px) 100vw, 520px"
+          data-reveal
         />
-        <div class="story__text">
+        <div class="story__text" data-reveal>
           <span class="overline">Tentang kami</span>
           <h2 class="story__title">Mini store kue di depan SMAN 1 Majalaya</h2>
           <p class="story__desc">
@@ -337,11 +341,11 @@ const location = [
 
     <section class="section section--blush">
       <div class="container">
-        <div class="center-head">
+        <div class="center-head" data-reveal>
           <SectionHeader align="center" overline="Kata mereka" title="Dipercaya pelanggan di Majalaya & sekitarnya" />
         </div>
 
-        <div class="stats-grid">
+        <div class="stats-grid" data-reveal-stagger>
           {stats.map((stat) => (
             <div class="stat">
               <span class="stat__value">{stat.value}</span>
@@ -350,7 +354,7 @@ const location = [
           ))}
         </div>
 
-        <div class="testimonial-grid">
+        <div class="testimonial-grid" data-reveal-stagger>
           {testimonials.map((item) => <TestimonialCard {...item} />)}
         </div>
       </div>
@@ -358,7 +362,7 @@ const location = [
 
     <section class="section section--cream50" id="kontak">
       <div class="container location__inner">
-        <div class="location__info">
+        <div class="location__info" data-reveal>
           <SectionHeader overline="Lokasi & jam buka" title="Mampir ke mini store kami" />
           <div class="location__rows">
             {location.map((row) => <InfoRow {...row} />)}
@@ -368,7 +372,7 @@ const location = [
           </Button>
         </div>
 
-        <div class="map">
+        <div class="map" data-reveal>
           <iframe
             class="map__frame"
             src={MAPS_EMBED}
@@ -388,7 +392,7 @@ const location = [
 
     <section class="section cta-band">
       <div class="container">
-        <div class="cta-card">
+        <div class="cta-card" data-reveal>
           <span class="cta-card__script">Made with love</span>
           <h2 class="cta-card__title">Siap pesan kue untuk momen spesialmu?</h2>
           <p class="cta-card__desc">
@@ -625,6 +629,56 @@ const location = [
     color: var(--text-secondary);
   }
 
+  /* Hero — animasi masuk saat halaman dibuka (CSS murni, tanpa menunggu JS).
+     Judul & deskripsi hanya bergeser tanpa fade agar LCP tidak tertunda. */
+  @keyframes hero-photo-in {
+    from {
+      opacity: 0.001;
+      transform: translateY(16px) scale(0.985);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .hero__overline,
+    .hero__script,
+    .hero__cta,
+    .hero__trust {
+      animation: reveal-up 0.8s var(--ease-out-soft) backwards;
+    }
+
+    .hero__title,
+    .hero__desc {
+      animation: rise-in 0.8s var(--ease-out-soft) backwards;
+    }
+
+    .hero__overline { animation-delay: 0.05s; }
+    .hero__script { animation-delay: 0.15s; }
+    .hero__title { animation-delay: 0.2s; }
+    .hero__desc { animation-delay: 0.3s; }
+    .hero__cta { animation-delay: 0.42s; }
+    .hero__trust { animation-delay: 0.54s; }
+
+    .hero__side-img {
+      animation: hero-photo-in 0.9s var(--ease-out-soft) backwards;
+    }
+    .hero__side-img:first-child { animation-delay: 0.25s; }
+    .hero__side-img:last-child { animation-delay: 0.38s; }
+
+    .hero__main {
+      animation: rise-in 0.9s var(--ease-out-soft) backwards;
+      animation-delay: 0.1s;
+    }
+
+    .hero__badge {
+      animation: reveal-up 0.7s var(--ease-out-soft) backwards;
+      animation-delay: 0.75s;
+    }
+  }
+
   /* Product grid */
   .product-grid {
     display: grid;
@@ -674,6 +728,11 @@ const location = [
     gap: 16px;
   }
 
+  .gallery__frame {
+    overflow: hidden;
+    border-radius: var(--radius-md);
+  }
+
   .gallery__item {
     width: 100%;
     height: auto;
@@ -681,6 +740,13 @@ const location = [
     border-radius: var(--radius-md);
     object-fit: cover;
     display: block;
+    transition: transform 0.6s var(--ease-out-soft);
+  }
+
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .gallery__frame:hover .gallery__item {
+      transform: scale(1.06);
+    }
   }
 
   /* Story */

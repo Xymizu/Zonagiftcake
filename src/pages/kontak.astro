@@ -154,7 +154,7 @@ const orderRules = [
 
     <section class="order-section" id="form-pesanan">
       <div class="container order-section__grid">
-        <div class="order-intro">
+        <div class="order-intro" data-reveal>
           <SectionHeader
             overline="Form pesanan cepat"
             title="Kirim detail pesanan ke WhatsApp"
@@ -173,7 +173,7 @@ const orderRules = [
           </ul>
         </div>
 
-        <form class="order-form" id="wa-order-form" data-wa={WA}>
+        <form class="order-form" data-reveal id="wa-order-form" data-wa={WA}>
           <Input
             label="Nama"
             name="nama"

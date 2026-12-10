@@ -51,3 +51,71 @@ ul {
   padding: 0;
   list-style: none;
 }
+
+/* ==========================================================================
+   Motion — animasi halus saat elemen masuk layar.
+   - [data-reveal]          : elemen muncul (fade + naik sedikit).
+   - [data-reveal-stagger]  : anak-anaknya muncul bergantian.
+   Kelas .js dipasang oleh BaseLayout; tanpa JS semua konten tetap terlihat.
+   Hanya opacity/transform (tanpa layout shift) dan mematuhi reduced-motion.
+   ========================================================================== */
+:root {
+  --ease-out-soft: cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes rise-in {
+  from {
+    transform: translateY(12px);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .js [data-reveal]:not(.is-visible),
+  .js [data-reveal-stagger]:not(.is-visible) > * {
+    opacity: 0;
+  }
+
+  /* fill-mode "backwards": setelah selesai, gaya asli (mis. hover) berlaku lagi */
+  .js [data-reveal].is-visible,
+  .js [data-reveal-stagger].is-visible > * {
+    animation: reveal-up 0.7s var(--ease-out-soft) backwards;
+    animation-delay: var(--reveal-delay, 0ms);
+  }
+}
+
+/* Pengguna yang memilih "kurangi animasi": cukup fade, tanpa gerakan. */
+@keyframes reveal-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js [data-reveal]:not(.is-visible),
+  .js [data-reveal-stagger]:not(.is-visible) > * {
+    opacity: 0;
+  }
+
+  .js [data-reveal].is-visible,
+  .js [data-reveal-stagger].is-visible > * {
+    animation: reveal-fade 0.5s ease-out backwards;
+    animation-delay: var(--reveal-delay, 0ms);
+  }
+}

@@ -145,7 +145,7 @@ const orderRules = [
       <div class="container">
         <SectionHeader overline="Sebelum memesan" title="Ketentuan order" />
 
-        <div class="rules-grid">
+        <div class="rules-grid" data-reveal-stagger>
           {orderRules.map((rule) => (
             <InfoRow icon={rule.icon} label={rule.label} value={rule.value} />
           ))}
@@ -155,7 +155,7 @@ const orderRules = [
 
     <section class="cta-band">
       <div class="container">
-        <div class="cta-card">
+        <div class="cta-card" data-reveal>
           <span class="cta-card__script">Made with love</span>
           <h2 class="cta-card__title">Tidak menemukan yang kamu cari?</h2>
           <p class="cta-card__desc">
