@@ -109,26 +109,25 @@ const stats = [
 const testimonials = [
   {
     quote:
-      "Rating 5/5 di Google Maps tanpa teks ulasan. Tampilkan kutipan asli bila pelanggan menulis ulasan.",
-    name: "Resa Nur",
-    source: "Google Maps · ★ 5.0",
-    initials: "RN",
+      "Garlic Cheese bread nya enakkk banget, rotinya empuk, kejunya lumer gurih, garlic nya juga wangi banget 🤤",
+    name: "Rayi Ajeng",
+    source: "Instagram · @rayiajeng",
+    initials: "RA",
     rating: 5,
   },
   {
     quote:
-      "Ambil kutipan asli dari highlight Instagram “They say” (dengan izin pelanggan).",
-    name: "Nama pelanggan",
-    source: "Instagram · highlight “They say”",
-    initials: "IG",
+      "…disini juga bisa custome cake buat ulang tahun atau wedding, cheesekut nya wenaaak mana murceu cuman 17.000 aja 🤤",
+    name: "Lusi Nur Handayani",
+    source: "TikTok · @lusinur96",
+    initials: "LN",
     rating: 5,
   },
   {
-    quote:
-      "Ulasan video dari @lusinur96 — sematkan video TikTok-nya atau kutip dengan izin.",
-    name: "@lusinur96",
-    source: "TikTok",
-    initials: "TT",
+    quote: "enak banget kak kue nya 😋",
+    name: "@tikeurz_",
+    source: "Komentar TikTok",
+    initials: "T",
     rating: 5,
   },
 ];
@@ -594,7 +593,12 @@ const location = [
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: 24px;
-    align-items: start;
+    align-items: stretch;
+  }
+
+  .product-grid :global(.product-card) {
+    height: auto;
+    align-self: stretch;
   }
 
   /* Why */
@@ -1023,6 +1027,7 @@ const location = [
 
     .product-grid {
       display: flex;
+      align-items: stretch;
       gap: 16px;
       overflow-x: auto;
       scroll-snap-type: x mandatory;
