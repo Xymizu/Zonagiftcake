@@ -247,11 +247,11 @@ const breadcrumbSchema = {
 
     <section class="related-section">
       <div class="container">
-        <div class="related-head">
+        <div class="related-head" data-reveal>
           <SectionHeader overline="Menu lainnya" title="Mungkin kamu juga suka" />
         </div>
 
-        <div class="related-grid">
+        <div class="related-grid" data-reveal-stagger>
           {relatedProducts.map((item) => (
             <ProductCard
               image={item.image}
